@@ -59,7 +59,7 @@
             <p class="card-title"><strong>🌋 Volcano Explorer</strong><span class="fi" style="background-image: url(/images/ext-link.svg)"></span></p>
         </a>
         <div class="flex-wrap">
-            <div class="label-grey">Vibecode</div>
+            <div class="label-grey">AI-assisted</div>
             <div class="label-grey">Python</div>
             <div class="label-grey">Streamlit</div>
             <div class="label-grey">Geospatial Data</div>
@@ -74,7 +74,7 @@
             <p class="card-title"><strong>🪸 Coral Bleaching Monitor</strong><span class="fi" style="background-image: url(/images/ext-link.svg)"></span></p>
         </a>
         <div class="flex-wrap">
-            <div class="label-grey">Vibecode</div>
+            <div class="label-grey">AI-assisted</div>
             <div class="label-grey">Python</div>
             <div class="label-grey">Data Visualization</div>
             <div class="label-grey">Climate Data</div>
@@ -89,7 +89,7 @@
             <p class="card-title"><strong>〜 MathWave</strong><span class="fi" style="background-image: url(/images/ext-link.svg)"></span></p>
         </a>
         <div class="flex-wrap">
-            <div class="label-grey">Vibecode</div>
+            <div class="label-grey">AI-assisted</div>
             <div class="label-grey">HTML</div>
             <div class="label-grey">Canvas</div>
             <div class="label-grey">Web Audio API</div>

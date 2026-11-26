@@ -51,8 +51,8 @@
 document.querySelectorAll('.project-card').forEach(card => {
   card.addEventListener('click', () => {
     const title = card.dataset.projectTitle;
-    if (typeof gtag !== 'undefined') {
-      gtag('event', 'project_click', { project_name: title });
+    if (window.umami) {
+      umami.track('project_click', { project_name: title });
     }
   });
 });
