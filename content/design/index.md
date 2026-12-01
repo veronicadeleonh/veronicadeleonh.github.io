@@ -79,7 +79,7 @@ url: "/design/"
 
 ### Dark theme
 
-<p>Opt-in per page with <code>pageTheme: dark</code> in the front matter (sets <code>data-page-theme="dark"</code> on <code>&lt;html&gt;</code>). It redefines the base tokens below and maps the semantic accents to their bright versions (<code>--color-blue</code> → <code>--color-blue-bright</code>, and so on, plus <code>--color-pink</code> and <code>--color-grey</code>). Used by <a href="/how-i-build/">How I build</a>.</p>
+<p>Opt-in per page with <code>pageTheme: dark</code> in the front matter (sets <code>data-page-theme="dark"</code> on <code>&lt;html&gt;</code>). It redefines the base tokens below and maps the semantic accents to their bright versions (<code>--color-blue</code> → <code>--color-blue-bright</code>, and so on, plus <code>--color-pink</code> and <code>--color-grey</code>).</p>
 
 <table class="ds-table">
 <thead><tr><th></th><th>Name</th><th>Token</th><th>Hex</th></tr></thead>

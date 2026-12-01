@@ -3,6 +3,7 @@ title: "How I build with AI, so far"
 layout: "page"
 url: "/how-i-build/"
 pageTheme: "dark"
+draft: true
 summary: "A work in progress: how I build data apps with Claude, told through Deep Lineages"
 ---
 
