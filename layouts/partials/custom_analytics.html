@@ -1,0 +1,4 @@
+{{- /* Umami analytics. The theme includes this only in production (hugo.IsProduction), so `hugo server` doesn't count your own visits. */ -}}
+{{- with site.Params.umami }}{{ if .websiteId }}
+<script defer src="{{ .script }}" data-website-id="{{ .websiteId }}"></script>
+{{- end }}{{ end }}
