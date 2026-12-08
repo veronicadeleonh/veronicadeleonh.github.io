@@ -1,0 +1,65 @@
+# Frames shown on the About contact sheet. Images are hosted on Contentful and
+# come from analog.veronicadeleonh.de; `path` is the part after
+# https://images.ctfassets.net/kuqpmtu87g1u/. Order = order on the strip.
+source: https://analog.veronicadeleonh.de
+photos:
+  - path: 3o8o1R5LNeSxYO5GxCmNMx/1115c8ba24891ab84f0a26666bb86e7b/img131.jpg
+    caption: "Majestuoso, Kukenán"
+    city: "Mt Roraima"
+    country: "Venezuela"
+    year: 2018
+  - path: 5OYM7tKvoxOockiJNK7mlh/7474b4473d3f995f47bb09896c9e8bcf/img147.jpg
+    caption: "Pesca de sardinas en Guanabo"
+    city: "La Habana"
+    country: "Cuba"
+    year: 2018
+  - path: 1uh9huhYD4CCYu0y139fOl/9c119cbf22704dddb998078f9239151a/img219.jpg
+    caption: "Home"
+    city: "Bella Vista"
+    country: "Venezuela"
+    year: 2018
+  - path: 2jlpB6DhoE8zQPoQZjKyKw/667658f97684996b99561af8384df635/img510.jpg
+    caption: "Serekunda Market"
+    city: "Serekunda"
+    country: "The Gambia"
+    year: 2019
+  - path: 3010CBcFNRxv6VHTkisOJ9/d749c635eecc74707cf628717e1cffa4/img399.jpg
+    caption: "Melted film because of intense heat. Sailing the Casamance River 1/3"
+    city: "Casamance River"
+    country: "Senegal"
+    year: 2019
+  - path: 2T3qFvJn8X6FSrC9yueV8l/3d8b962d9e6b69b03405a032b285f7e6/img048.jpg
+    caption: "Im Wald"
+    city: "Black Forest"
+    country: "Germany"
+    year: 2019
+  - path: 3GT9Dgtm8EThLohNpWAOpb/0884c5a6e3c2ea0e1f3916325ff6c492/vdlh-coney-island.jpg
+    caption: "Looking up"
+    city: "NY"
+    country: "USA"
+    year: 2022
+  - path: 5FGTZkvcyw0Ix5414Z50Sg/cbded8b056e5b43f573bd9feceb10ed9/imagen-1.jpg
+    caption: "Buscando ballenas en Samaná"
+    city: "Samaná"
+    country: "República Dominicana"
+    year: 2022
+  - path: 2doJE4fyCDpjl7QBL6qRFL/b5c828d2fb491388cd40c34db6b0162c/imagen-21.jpg
+    caption: "Beach day in Taghazout"
+    city: "Taghazout"
+    country: "Morocco"
+    year: 2022
+  - path: 7hKFKHWpjIjbwSpoAJGP05/43586235f2b74a946452ea2db2baac6d/imagen-29.jpg
+    caption: "Mediterranean men"
+    city: "Chania"
+    country: "Greece"
+    year: 2023
+  - path: 7x5Zusd9XZ6SKJO4D6ttU3/9903ee1c08a70469bed26beb1353a3d3/image-32.jpg
+    caption: "Su majestad, Fogo"
+    city: "Ilha do Fogo"
+    country: "Cabo Verde"
+    year: 2024
+  - path: 5Wz5noTEJyu4ozrqyJ0n1n/a1da98113dc4bc9fae790b030e529131/image-21.jpg
+    caption: "Best apartment in Tarifa"
+    city: "Tarifa"
+    country: "Spain"
+    year: 2024

@@ -1,0 +1,135 @@
+/* Home hero. Product pieces keep their own tokens, scoped on .p-dl / .p-ve / .p-to.
+   Those scopes reuse names like --color-text-tertiary, so portfolio styles must not
+   be set inside a piece: captions live outside it, in the .specimen wrapper. */
+
+.pc{position:relative}
+
+
+.p-dl{--gray-0:#ffffff;--gray-200:#d8e0e5;--gray-250:#d3dde4;--gray-500:#6d8394;--gray-600:#5f6b76;--gray-700:#4a5763;--gray-900:#18222b;
+--amber-600:#b57500;--amber-700:#966100;--violet-400:#9284dc;--violet-500:#7467d0;--violet-800:#40349a;
+--surface:var(--gray-0);--line:var(--gray-200);--text:var(--gray-900);--text-2:var(--gray-700);--text-3:var(--gray-600);
+--cursor:var(--amber-600);--accent-text:var(--amber-700);--area:var(--gray-250);--area-edge:var(--gray-500);
+--radius-lg:14px;--space-4:16px;--shadow-md:0 8px 24px color-mix(in srgb,var(--gray-900) 12%,transparent);
+font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--text)}
+.dl{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:var(--space-4) 18px 14px}
+.dl .cap{font:700 11px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin:0 0 10px}
+.dl .top{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:12px}
+.dl .big{font:700 52px/0.9 "IBM Plex Sans",system-ui,sans-serif;color:var(--cursor);font-variant-numeric:tabular-nums}
+.dl .sub{font-size:12px;color:var(--text-2);margin-top:4px}
+.dl .per{font-weight:600;font-size:15px;margin-top:2px}
+.dl svg.sil{width:84px;height:34px;justify-self:end;fill:var(--text)}
+.dl .gen{font-size:12px;color:var(--text-2);margin:12px 0 4px}.dl .gen b{color:var(--text);font-weight:700}
+.dl .chart{position:relative;height:74px;cursor:ew-resize}
+.dl .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dl .ax{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-top:4px}
+.dl .credit{font-size:10px;color:var(--text-3);margin-top:8px}
+
+
+.p-ve{--color-ember-100:#ff6432;--color-ember-60:rgba(255,100,50,.6);--color-white-100:#fff;--color-text-primary:#fff;--color-text-secondary:rgba(255,255,255,.8);--color-text-subtle:rgba(255,255,255,.5);
+--color-surface-overlay-soft:rgba(12,12,22,.9);--color-surface-raised:rgba(255,255,255,.06);--color-border-default:rgba(255,255,255,.1);--color-border-strong:rgba(255,255,255,.15);
+--color-accent-default:var(--color-ember-100);--color-text-on-accent:#1f0800;--color-status-active:#ff4422;--color-status-active-bg:rgba(255,68,34,.15);--color-status-active-text:#ff7755;
+--color-status-dormant:#ffaa22;--color-status-dormant-bg:rgba(255,170,34,.15);--color-status-dormant-text:#ffcc55;--color-surface-canvas:#0a0a0f;
+--color-boundary-subduction:#b56cf0;--color-boundary-divergent:#4da8da;--radius-sm:8px;--radius-xs:4px;--space-12:12px;
+font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--color-text-primary)}
+.ve{width:100%;background:var(--color-surface-overlay-soft);border:1px solid var(--color-border-default);border-radius:var(--radius-sm);padding:10px var(--space-12) 12px;box-shadow:0 8px 28px rgb(0 0 0/.25)}
+.ve .gl{font-size:11px;font-weight:600;letter-spacing:.8px;color:var(--color-text-subtle);margin:4px 0 7px}
+.ve .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ve .row3{grid-template-columns:repeat(3,1fr)}
+.ve .st{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:var(--radius-xs);padding:5px 0;font-size:12px;font-weight:500}
+.ve .st i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.ve .a{background:var(--color-status-active-bg);color:var(--color-status-active-text);border:1px solid var(--color-status-active)}
+.ve .d{background:var(--color-status-dormant-bg);color:var(--color-status-dormant-text);border:1px solid var(--color-status-dormant)}
+.ve .seg{border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text-subtle);border-radius:var(--radius-xs);padding:5px 0;font:500 11px "JetBrains Mono",ui-monospace,monospace;min-height:28px}
+.ve .seg[aria-pressed=true]{background:var(--color-accent-default);border-color:var(--color-accent-default);color:var(--color-text-on-accent)}
+.ve .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ve .chip{border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text-subtle);border-radius:var(--radius-xs);padding:4px 8px;font:500 11px "JetBrains Mono",ui-monospace,monospace;min-height:26px}
+.ve .chip[aria-pressed=true]{background:rgba(255,255,255,.22);color:var(--color-text-primary);border-color:rgba(255,255,255,.35)}
+.ve .sh{margin-top:10px;border-top:1px solid var(--color-border-default);padding-top:8px;font-size:11px;color:var(--color-text-secondary)}
+.p-ve{--color-boundary-transform:#a0a0c0;--color-boundary-ring-of-fire:var(--color-ember-100);--color-border-subtle:rgba(255,255,255,.06);--color-text-tertiary:rgba(255,255,255,.7)}
+.lc{width:100%;display:flex;flex-direction:column;gap:8px;}
+.lc-item{background:var(--color-surface-overlay-soft);border:1px solid var(--color-border-default);border-radius:var(--radius-sm);overflow:hidden;box-shadow:0 8px 28px rgb(0 0 0/.25)}
+.lc-item.active{border-color:rgba(255,255,255,.2)}
+.lc-btn{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;background:none;border:0;color:var(--color-text-tertiary);font:500 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.2px;text-align:left;min-height:36px}
+.lc-item.active .lc-btn{color:var(--color-text-primary)}
+.lc-label{flex:1}
+.lc-toggle{width:28px;height:16px;border-radius:var(--radius-sm);background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);position:relative;transition:background .2s}
+.lc-toggle::after{content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);transition:transform .2s,background .2s}
+.lc-toggle.on{background:var(--color-ember-60)}.lc-toggle.on::after{transform:translateX(12px);background:#fff}
+.lc-legend{padding:4px 12px 10px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--color-border-subtle)}
+.lc-item:not(.active) .lc-legend{display:none}
+.lc-li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--color-text-subtle)}
+
+
+.p-to{--color-ink:#1a1a1a;--color-paper:#fbfaf7;--color-line:#e5e2da;--color-line-strong:#c9c4b8;--color-text-muted:#6b665d;--color-accent:#5a3f80;--color-chip-dark:rgba(26,26,26,.85);
+--met:#c9a227;--louvre:#3d7a8c;--bm:#b23a48;--qb:#2c5763;--radius-pill:20px;--radius-chip:4px;--space-4:8px;--space-5:12px;
+font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--color-ink)}
+.p-to{--color-text-soft:#706b63;--flag-bg:#f2e6d8;--flag-ink:#7a4a1a}
+.od{width:100%;background:var(--color-paper);border:1px solid var(--color-line);border-radius:12px;padding:var(--space-5) var(--space-5) 4px;box-shadow:0 8px 24px rgb(0 0 0/.08)}
+.od-title{font-size:16px;font-weight:600}
+.od-sub{font-size:12px;color:var(--color-text-soft);margin:2px 0 10px}
+.od .tl{position:relative;padding:2px 0 0 24px}
+.od .tl::before{content:"";position:absolute;left:9.5px;top:6px;bottom:18px;width:1px;background:var(--color-line-strong)}
+.od .tn{position:relative;margin-bottom:12px}
+.od .td{position:absolute;left:-18px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--bm)}
+.od .td.muted{background:#928d82}
+.od .tdt{font-size:12px;color:var(--color-text-muted)}
+.od .tlb{font-size:14px}
+.od .tds{font-size:12px;color:var(--color-text-soft);line-height:1.5;margin-top:2px}
+.od .flags{margin:0 0 10px -6px}
+.od .flags span{display:inline-block;font-size:12px;background:var(--flag-bg);color:var(--flag-ink);border-radius:var(--radius-chip);padding:2px 8px;margin:0 4px 4px 0}
+
+
+.ov{position:absolute;inset:0;pointer-events:none;z-index:15}
+
+
+/* Deep Lineages chart marks: product tokens applied as CSS so they follow the scope */
+.dl .chart .area{fill:var(--area);stroke:var(--area-edge);stroke-width:1}
+.dl .chart .band.b1{fill:var(--violet-400)}.dl .chart .band.b2{fill:var(--violet-500)}.dl .chart .band.b3{fill:var(--violet-800)}
+.dl .chart .cur{stroke:var(--cursor);stroke-width:2}
+.dl .chart .cursor-dot{fill:var(--cursor);stroke:#fff;stroke-width:1.5}
+.dl .chart:focus-visible{outline:2px solid var(--cursor);outline-offset:4px}
+
+/* ---------- Hero: stage of specimens on a cutting-mat mesh, headline underneath */
+.hero{max-width:calc(var(--layout-page-width) + 80px);margin:0 auto;padding:var(--space-4) var(--layout-page-gutter) var(--space-6)}
+.stage{position:relative;width:var(--layout-page-width);height:720px;border:1px solid var(--color-surface-active);
+  background-color:var(--color-bg);
+  background-image:linear-gradient(var(--color-grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid-major) 1px,transparent 1px),
+    linear-gradient(var(--color-grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid-minor) 1px,transparent 1px);
+  background-size:80px 80px,80px 80px,16px 16px,16px 16px;background-position:-1px -1px}
+.stage-hint{position:absolute;right:12px;top:8px;z-index:6;display:flex;gap:var(--space-3);align-items:center;font:var(--font-weight-regular) 11px var(--font-family-mono);color:var(--color-text-tertiary)}
+.stage-hint button{background:var(--color-bg);border:0;padding:2px 4px;font:inherit;color:var(--color-text-secondary);text-decoration:underline;text-underline-offset:3px}
+
+/* A specimen = the product piece + its caption; they move together */
+.specimen{position:absolute;margin:0;display:flex;flex-direction:column;gap:var(--space-2);touch-action:none;cursor:grab;user-select:none}
+/* Gentle float, out of phase per specimen. Stops while dragging, with Pause motion and with reduced motion. */
+.specimen{animation:float 7s ease-in-out infinite alternate}
+.specimen:nth-of-type(2){animation-delay:-2s;animation-duration:8s}
+.specimen:nth-of-type(3){animation-delay:-4s;animation-duration:9s}
+.specimen:nth-of-type(4){animation-delay:-6s;animation-duration:7.5s}
+.stage.paused .specimen{animation-play-state:paused}
+@keyframes float{to{translate:0 -8px}}
+.specimen.drag{cursor:grabbing;z-index:5;animation:none}
+.specimen.drag .pc{box-shadow:0 16px 40px rgb(0 0 0/.18)}
+
+.hero-text{max-width:var(--layout-hero-text);margin-top:var(--space-6)}
+.hero-text .eb{font:var(--font-weight-regular) var(--font-size-sm) var(--font-family-mono);color:var(--color-text-tertiary);margin:0 0 var(--space-3)}
+.hero-text h1{font:var(--font-weight-medium) var(--font-size-display)/1.08 var(--font-family-sans);margin:0;text-wrap:balance;letter-spacing:-.01em;color:var(--color-text)}
+.hero-text p.sub{font-size:var(--font-size-md);color:var(--color-text-secondary);margin:var(--space-4) 0 0}
+.hero-text p.away{font-size:var(--font-size-base);color:var(--color-text-tertiary);margin:var(--space-2) 0 0}
+
+@media (max-width:1279px){
+  .stage{width:auto;height:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px 24px;padding:32px 16px 40px}
+  .specimen{position:relative;left:auto!important;top:auto!important;cursor:default;touch-action:auto;width:min(320px,100%)!important;animation:none}
+  .stage-hint{display:none}
+}
+@media (max-width:699px){
+  .stage{flex-direction:column;align-items:center}
+  .specimen{width:min(420px,100%)!important}
+  .hero-text h1{font-size:34px}
+}
+
+/* Headline hover, carried over from the old site's hover-curiosity / hover-systems */
+/* Colour only: changing letter-spacing (as the old site did) re-wraps the balanced headline */
+.hero-text .hl{transition:color var(--duration-base) ease}
+.hero-text .hl-curiosity:hover{color:var(--color-highlight-curiosity)}
+.hero-text .hl-systems:hover{color:var(--color-highlight-systems)}

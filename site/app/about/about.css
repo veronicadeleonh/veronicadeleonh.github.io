@@ -1,0 +1,40 @@
+/* About page. Same frame as the home: page-width centred, sections split by a rule. */
+.ab-intro{max-width:calc(var(--layout-page-width) + 80px);margin:0 auto;padding:var(--space-6) var(--layout-page-gutter)}
+
+/* Intro: text only, aligned with the home headline */
+.ab-intro{padding-top:var(--space-6)}
+.ab-text{max-width:var(--layout-hero-text)}
+.ab-text .eb{font:var(--font-size-sm) var(--font-family-mono);color:var(--color-text-tertiary);margin:0 0 var(--space-3)}
+.ab-text h1{font:var(--font-weight-medium) var(--font-size-display)/1.08 var(--font-family-sans);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.ab-text .ab-lede{font-size:var(--font-size-md);color:var(--color-text-secondary);margin:var(--space-4) 0 var(--space-5)}
+.ab-text p{font-size:var(--font-size-base);line-height:1.7;margin:0 0 var(--space-3);max-width:62ch}
+.ab-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4);margin-top:var(--space-5)}
+.ab-links a{font:var(--font-size-sm) var(--font-family-mono);color:var(--color-text);text-decoration:none}
+.ab-links a{text-decoration:underline;text-decoration-color:var(--color-border);text-underline-offset:4px}
+.ab-links a:hover{text-decoration-color:currentColor}
+.ab-links .ab-cv{text-decoration:none;background:var(--color-accent);color:var(--color-on-accent);padding:var(--space-2) var(--space-3);border-radius:var(--radius-base)}
+.ab-links .ab-cv:hover{text-decoration:none;opacity:.88}
+
+/* Section label column */
+.ab-label h2{font-size:var(--font-size-lg);font-weight:var(--font-weight-medium);margin:0 0 var(--space-2)}
+.ab-label p{color:var(--color-text-secondary);font-size:var(--font-size-base);line-height:1.6;margin:0;max-width:36ch}
+
+/* Path: label on top, Work and Education as horizontal rows of entries */
+.ab-path{max-width:calc(var(--layout-page-width) + 80px);margin:0 auto;padding:var(--space-6) var(--layout-page-gutter);border-top:1px solid var(--color-border)}
+.ab-path .ab-label{margin-bottom:var(--space-5)}
+.ab-path .ab-label p{max-width:var(--layout-hero-text)}
+.ab-path h3{font:var(--font-size-xs) var(--font-family-mono);color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin:0 0 var(--space-2);font-weight:var(--font-weight-regular)}
+.ab-rows{list-style:none;margin:0 0 var(--space-5);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
+.ab-rows:last-child{margin-bottom:0}
+.ab-rows li{display:flex;flex-direction:column;gap:var(--space-1);padding-top:var(--space-3);border-top:1px solid var(--color-border)}
+.ab-rows .yr{font:var(--font-size-xs) var(--font-family-mono);color:var(--color-text-tertiary)}
+.ab-rows .what{display:flex;flex-direction:column;gap:2px;font-size:var(--font-size-base)}
+.ab-rows b{font-weight:var(--font-weight-medium)}
+.ab-rows .what>a,.ab-rows .what>span{color:var(--color-text-secondary);font-size:var(--font-size-sm);text-decoration:none}
+.ab-rows .what>a:hover{color:var(--color-text)}
+
+@media (max-width:900px){
+    .ab-text h1{font-size:34px}
+}
+@media (max-width:900px){ .ab-rows{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .ab-rows{grid-template-columns:minmax(0,1fr)} }

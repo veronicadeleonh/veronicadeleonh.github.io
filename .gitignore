@@ -1,2 +1,5 @@
 .claude/
 .runcommand
+
+# sync archives from Cowork sessions
+.sync/
