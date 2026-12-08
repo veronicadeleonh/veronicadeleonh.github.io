@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="/design/" className="foot-ds" data-name="Design system link" data-spec="swatch:--color-text|swatch:--color-highlight-curiosity|swatch:--color-highlight-systems">
             <span className="swatch" aria-hidden="true"><i /><i /><i /></span>Design system
           </a>
-          <a href="https://github.com/veronicadeleonh/veronicadeleonh.github.io/tree/redesign/site" target="_blank" rel="noopener">Source on GitHub</a>
+          <a href="https://github.com/veronicadeleonh/veronicadeleonh.github.io/tree/main/site" target="_blank" rel="noopener">Source on GitHub</a>
         </footer>
       </body>
     </html>
