@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./tokens.css";
-import "./legacy-content.css";
 import "./globals.css";
 import Nav from "@/components/Nav";
 

@@ -21,7 +21,7 @@ export type ColorRole = { name: string; group: string; description: string; ligh
   contrast?: { light: number; dark: number; on: string; gradeLight: string; gradeDark: string } };
 export type ScaleToken = { name: string; value: string; description: string };
 
-const TEXT = /^--color-(text|accent|on-accent|redline|tag-.*-text|highlight)/;
+const TEXT = /^--color-(text|accent|on-accent|redline|highlight)/;
 
 export function designTokens() {
   const root = src();
@@ -45,7 +45,7 @@ export function designTokens() {
   walk(root, []);
   const by = (n: string) => roles.find((r) => r.name === n)!;
   for (const r of roles) if (TEXT.test(r.name)) {
-    const on = r.name === "--color-on-accent" ? "--color-accent" : r.name.includes("-tag-") ? r.name.replace("-text", "-bg") : r.name === "--color-note-dot" ? "--color-bg" : "--color-bg";
+    const on = r.name === "--color-on-accent" ? "--color-accent" : "--color-bg";
     const bg = by(on), base = by("--color-bg");
     const bgL = mix(bg.light, base.light), bgD = mix(bg.dark, base.dark);
     const l = ratio(mix(r.light, base.light), bgL), d = ratio(mix(r.dark, base.dark), bgD);

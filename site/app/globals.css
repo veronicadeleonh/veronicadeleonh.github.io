@@ -12,6 +12,11 @@ body {
   transition: background var(--duration-base), color var(--duration-base);
 }
 a { color: inherit; }
+h1, h2, h3, h4, h5 { font-weight: var(--font-weight-medium); }
+h2 { font-size: var(--font-size-lg); }
+p, ul, ol, li { font-size: var(--font-size-base); font-weight: var(--font-weight-light); }
+strong, b { font-weight: var(--font-weight-medium); }
+::selection { background: var(--color-text); color: var(--color-bg); }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
@@ -154,10 +159,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .case-layout .intro-details .fi { display: none; }
 .case-layout .intro-details + .intro-details::before, .ds-demo .intro-details + .intro-details::before { content: "·"; margin-left: var(--space-2); color: var(--color-text-tertiary); } /* the leading space in the markdown gives the gap after the dot */
 .case-layout .intro-details, .ds-demo .intro-details { white-space: nowrap; }
+/* Case content classes used in the markdown */
+.post-content h5 { font-size: var(--font-size-md); }
+.post-content a { font-weight: var(--font-weight-medium); }
+.post-content sup { display: none; }
+.case-layout .intro-description { font-size: var(--font-size-lg); line-height: 1.4; color: var(--color-text-secondary); }
+.case-layout .no-margin-bottom { margin-bottom: 0; }
+.case-layout .photo-footnote { text-align: end; font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-top: calc(-1 * var(--space-3)); }
+.case-layout .fi { display: inline-block; width: 1em; height: 1em; vertical-align: middle; background: center / contain no-repeat; }
+.case-layout .box-notes, .ds-demo .box-notes { padding: var(--space-4); font-size: var(--font-size-md); margin: var(--space-4) 0; }
+@media (max-width: 700px) { .case-layout .box-notes { padding: var(--space-3); } }
+.case-layout .yellow-background, .ds-demo .yellow-background { background: var(--color-note-bg); }
+.case-layout .numbering, .ds-demo .numbering { display: flex; gap: var(--space-2); align-items: center; padding-bottom: var(--space-2); }
+.case-layout .numbers, .ds-demo .numbers { flex: none; display: flex; justify-content: center; align-items: center; width: var(--space-4); height: var(--space-4); border-radius: 50%; background: var(--color-text); color: var(--color-bg); font-size: var(--font-size-tag); font-weight: var(--font-weight-bold); }
+.case-layout .numbers-label, .ds-demo .numbers-label { font-size: var(--font-size-md); }
+.case-layout .image-comparison-slider { margin-bottom: var(--space-5); max-width: 600px; }
+.case-layout .img-comparison-container { position: relative; width: 100%; }
+.case-layout .fade-img { position: absolute; top: 0; left: 0; opacity: 0; border: 1px solid var(--color-border); transition: opacity var(--duration-slow) ease; }
+.case-layout .fade-img.active { opacity: 1; z-index: 2; }
+.case-layout .controls button { width: 74px; padding: var(--space-1) var(--space-3); border: 0; background: var(--color-surface); font-size: var(--font-size-tag); transition: background var(--duration-base); }
+.case-layout .controls button:hover { background: var(--color-surface-hover); }
+.case-layout .controls button.active { background: var(--color-surface-active); font-weight: var(--font-weight-regular); }
 /* Industry tags: outlined, mono, lowercase as written. One neutral style; the word names the industry. */
 .case-layout .tag, .ds-demo .tag { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--color-border-strong); background: none; color: var(--color-text-secondary); font: var(--font-weight-regular) var(--font-size-xs)/1.5 var(--font-family-mono); }
 /* Yellow note boxes: fill only */
-.case-layout .box-notes, .ds-demo .box-notes { border: 0; }
 /* Before/after sliders: the first image sets the height (both images in a pair share a size),
    the second sits on top. Same gap to the buttons in every case study. */
 .case-layout .img-comparison-container { padding-bottom: 0; aspect-ratio: auto; margin: var(--space-3) 0 0; }

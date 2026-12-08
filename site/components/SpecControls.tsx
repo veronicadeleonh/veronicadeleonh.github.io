@@ -74,7 +74,7 @@ export default function SpecControls() {
     const bg = parse(tokenColor("--color-bg", b)).slice(0, 3);
     setRows(semanticColorTokens.map(({ name }) => {
       const value = tokenColor(name, b);
-      const isText = /^--color-(text|accent|on-accent|redline|tag-.*-text|note-dot|highlight)/.test(name);
+      const isText = /^--color-(text|accent|on-accent|redline|highlight)/.test(name);
       const onAccent = name === "--color-on-accent";
       const pair = onAccent ? parse(tokenColor("--color-accent", b)).slice(0, 3) : bg;
       return { name, value: hex(value), contrast: isText ? ratio(parse(value).slice(0, 3), pair) : null, pair: onAccent ? "--color-accent" : "--color-bg" };
