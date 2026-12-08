@@ -34,6 +34,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ib { background: none; border: 1px solid var(--color-border); height: 32px; min-width: 32px; padding: 0 var(--space-2); font: var(--font-weight-regular) var(--font-size-sm) var(--font-family-mono); border-radius: var(--radius-base); }
 .ib[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
 .spec-btn span { margin-right: 2px; }
+.nav-menu { display: none; }
+.nav-panel { display: contents; }
+@media (max-width: 700px) {
+  .nav { flex-wrap: nowrap; }
+  .nav-menu { display: block; }
+  .nav-panel { display: none; }
+  .nav.open .nav-panel {
+    display: flex; flex-direction: column; gap: var(--space-3);
+    position: absolute; top: 100%; left: 0; right: 0;
+    padding: 0 var(--layout-page-gutter) var(--space-4); background: var(--color-bg); border-bottom: 1px solid var(--color-border);
+  }
+  .nav.open .nav-links { flex-direction: column; gap: 0; }
+  .nav.open .nav-links a { font-size: var(--font-size-md); color: var(--color-text); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+}
 
 /* ---------- Spec mode: outlines + redline anywhere, token list in a bottom bar */
 :root[data-spec-mode="on"] [data-spec] { outline: 1px dashed color-mix(in srgb, var(--color-redline) 55%, transparent); outline-offset: 2px; }
@@ -121,19 +135,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Footer */
 .foot { display: flex; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-5) max(var(--layout-page-gutter), calc((100% - var(--layout-page-width)) / 2)); border-top: 1px solid var(--color-border); font-size: var(--font-size-xs); color: var(--color-text-tertiary); }
 .foot a { color: var(--color-text-secondary); text-decoration: none; }
-.foot span { margin-right: auto; }
+.foot > span { margin-right: auto; }
+/* Footer link to /design with a mini palette of real tokens */
+.foot-ds { display: inline-flex; align-items: center; gap: 6px; }
+.foot-ds .swatch { display: inline-flex; gap: 2px; }
+.foot-ds .swatch i { width: 8px; height: 8px; display: block; }
+.foot-ds .swatch i:nth-child(1) { background: var(--color-text); }
+.foot-ds .swatch i:nth-child(2) { background: var(--color-highlight-curiosity); }
+.foot-ds .swatch i:nth-child(3) { background: var(--color-highlight-systems); }
+.foot-ds:hover { color: var(--color-text); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* ---------- Case study overrides of the Hugo content classes (markdown stays as is) */
 /* Role · place · year: one mono row between thin rules, no icons */
-.case-layout .intro-details-wrapper { display: flex; flex-wrap: wrap; align-items: baseline; padding: var(--space-2) 0; margin: var(--space-4) 0 var(--space-5); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
-.case-layout .intro-details { margin: 0; font: var(--font-weight-regular) var(--font-size-sm)/1.6 var(--font-family-mono); color: var(--color-text-secondary); }
+.case-layout .intro-details-wrapper, .ds-demo .intro-details-wrapper { display: flex; flex-wrap: wrap; align-items: baseline; padding: var(--space-2) 0; margin: var(--space-4) 0 var(--space-5); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.case-layout .intro-details, .ds-demo .intro-details { margin: 0; font: var(--font-weight-regular) var(--font-size-sm)/1.6 var(--font-family-mono); color: var(--color-text-secondary); }
 .case-layout .intro-details .fi { display: none; }
-.case-layout .intro-details + .intro-details::before { content: "·"; margin-left: var(--space-2); color: var(--color-text-tertiary); } /* the leading space in the markdown gives the gap after the dot */
-.case-layout .intro-details { white-space: nowrap; }
+.case-layout .intro-details + .intro-details::before, .ds-demo .intro-details + .intro-details::before { content: "·"; margin-left: var(--space-2); color: var(--color-text-tertiary); } /* the leading space in the markdown gives the gap after the dot */
+.case-layout .intro-details, .ds-demo .intro-details { white-space: nowrap; }
+/* Industry tags: outlined, mono, lowercase as written. One neutral style; the word names the industry. */
+.case-layout .tag, .ds-demo .tag { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--color-border-strong); background: none; color: var(--color-text-secondary); font: var(--font-weight-regular) var(--font-size-xs)/1.5 var(--font-family-mono); }
 /* Yellow note boxes: fill only */
-.case-layout .box-notes { border: 0; }
+.case-layout .box-notes, .ds-demo .box-notes { border: 0; }
 /* Before/after sliders: the first image sets the height (both images in a pair share a size),
    the second sits on top. Same gap to the buttons in every case study. */
 .case-layout .img-comparison-container { padding-bottom: 0; aspect-ratio: auto; margin: var(--space-3) 0 0; }
@@ -144,3 +168,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* TOC: current section marked while scrolling */
 .case-toc a { border-left: 2px solid transparent; margin-left: -1px; transition: color var(--duration-fast), border-color var(--duration-fast); }
 .case-toc a[aria-current="true"] { color: var(--color-text); border-left-color: var(--color-text); }
+/* Anchor targets from the nav land below the sticky nav */
+main section[id] { scroll-margin-top: 64px; }

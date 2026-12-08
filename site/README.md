@@ -22,5 +22,7 @@ npm run build   # static export to site/out/
 
 - Deploy: the GitHub Pages workflow still builds Hugo from `main`. Switch it when the redesign is ready.
 - Case-study styles still come from `legacy-content.css`; theme-specific rules in it (PaperModX header, list pages) are dead code here.
-- `how-i-build` page and its shortcodes (hidden on the live site) are not ported.
+- Not ported on purpose: `how-i-build` and the `contact` page (replaced by the contact band at the end of every page).
 - Tokens Studio export for Figma.
+- Industry tags are now one neutral outlined mono style (`--color-border-strong`). The `--color-tag-*` tokens are unused by the new site; remove them with the legacy cleanup.
+- Redline pink is 3.4:1 on white (Spec annotations only).

@@ -1,3 +1,4 @@
+import ContactBand from "@/components/ContactBand";
 import ContactSheet from "@/components/ContactSheet";
 import { getAboutData, listPhotos, type Entry } from "@/lib/content";
 import "./about.css";
@@ -52,6 +53,7 @@ export default function About() {
 
 
       <ContactSheet {...listPhotos()} />
+      <ContactBand />
     </>
   );
 }

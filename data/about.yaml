@@ -5,8 +5,13 @@ bio:
   - Over the past few years, I've been exploring how coding can expand the way I design, prototype and solve problems. This curiosity has led me to build projects around geospatial data, climate exploration, frontend experiments and design systems.
   - I enjoy moving between design and code, using both as tools to explore ideas, systems and visual storytelling.
   - Outside of work, I draw and write on paper, collect analog snapshots from my travels and stay active through sport and movement.
+email: hi@veronicadeleonh.de
+contact:
+  title: Have a role or a project in mind?
+  text: I'm based in Berlin and open to senior product design roles. Hybrid in Berlin or remote across the EU.
+name: Verónica De León Hernández
 links:
-  - { label: LinkedIn, href: "https://www.linkedin.com/in/veronicadeleonh/" }
+  - { label: LinkedIn, href: "https://www.linkedin.com/in/veronicadeleonh/", contact: true }
   - { label: GitHub, href: "https://github.com/veronicadeleonh" }
 cv: /about/images/Veronica_De_Leon_Senior_Product_Designer_CV.pdf
 

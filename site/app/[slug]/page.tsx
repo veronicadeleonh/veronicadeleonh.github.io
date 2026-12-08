@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CaseBody from "@/components/CaseBody";
 import CaseToc from "@/components/CaseToc";
+import ContactBand from "@/components/ContactBand";
 import { getCase, listCases } from "@/lib/content";
 
 // Same URLs as the Hugo site (/skoove, /mondly, /eyeem, /basecase).
@@ -19,6 +20,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = await getCase(slug);
   return (
+    <>
     <div className="case-layout">
       <article>
         <header className="case-head">
@@ -32,5 +34,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         <CaseToc headings={c.headings} />
       )}
     </div>
+    <ContactBand />
+    </>
   );
 }

@@ -25,9 +25,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main id="main">{children}</main>
         <footer className="foot">
-          <span>© {new Date().getFullYear()} Verónica De León Hernández</span>
-          <a href="https://www.linkedin.com/in/veronicadeleonh/">LinkedIn</a>
-          <a href="https://github.com/veronicadeleonh">GitHub</a>
+          <span>© {new Date().getFullYear()} · Designed and built in code</span>
+          <a href="/design/" className="foot-ds" data-name="Design system link" data-spec="swatch:--color-text|swatch:--color-highlight-curiosity|swatch:--color-highlight-systems">
+            <span className="swatch" aria-hidden="true"><i /><i /><i /></span>Design system
+          </a>
+          <a href="https://github.com/veronicadeleonh/veronicadeleonh.github.io/tree/redesign/site" target="_blank" rel="noopener">Source on GitHub</a>
         </footer>
       </body>
     </html>

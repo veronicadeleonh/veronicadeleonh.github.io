@@ -1,5 +1,5 @@
 ---
-title: "Improving ecommerce flows at EyeEm"
+title: "Improving e-commerce flows at EyeEm"
 layout: "eyeem"
 url: "/eyeem/"
 summary: EyeEm · Product Design

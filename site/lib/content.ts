@@ -90,7 +90,8 @@ export function listPhotos(): { source: string; frames: Frame[] } {
 
 export type AboutData = {
   headline: string; lede: string; bio: string[];
-  links: { label: string; href: string }[]; cv: string;
+  email: string; contact: { title: string; text: string }; name: string;
+  links: { label: string; href: string; contact?: boolean }[]; cv: string;
   path: { intro: string; work: Entry[]; education: Entry[] };
 };
 export type Entry = { years: string; role: string; org: string; href?: string };

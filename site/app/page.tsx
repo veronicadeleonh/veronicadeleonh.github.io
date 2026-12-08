@@ -1,3 +1,4 @@
+import ContactBand from "@/components/ContactBand";
 import Link from "next/link";
 import Hero from "@/components/hero/Hero";
 import { listCases, listDataProjects } from "@/lib/content";
@@ -9,7 +10,7 @@ export default function Home() {
     <>
       <Hero />
       {/* Data projects stay above the product work, as on the current site. */}
-      <section className="section" aria-labelledby="tda">
+      <section className="section" id="data" aria-labelledby="tda">
         <h2 id="tda" data-name="Section title" data-spec="text:--color-text|size:--font-size-lg">Tiny Data Adventures</h2>
         <p className="lede">Making big, messy datasets accessible to everyone. AI-assisted, designed and built by me.</p>
         <div className="data-grid">
@@ -41,6 +42,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <ContactBand />
     </>
   );
 }
