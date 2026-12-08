@@ -4,7 +4,7 @@ import "./design.css";
 
 export const metadata = { title: "Design system · Verónica De León Hernández" };
 
-const GROUP_NAMES: Record<string, string> = { base: "Base roles", tag: "Tags", note: "Notes", grid: "Hero mesh", highlight: "Headline highlights" };
+const GROUP_NAMES: Record<string, string> = { base: "Base roles", grid: "Hero mesh", highlight: "Headline highlights" };
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: React.ReactNode }) {
   return (

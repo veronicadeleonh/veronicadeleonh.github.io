@@ -91,7 +91,8 @@ font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--color-ink)}
 
 /* ---------- Hero: stage of specimens on a cutting-mat mesh, headline underneath */
 .hero{max-width:calc(var(--layout-page-width) + 80px);margin:0 auto;padding:var(--space-4) var(--layout-page-gutter) var(--space-6)}
-.stage{position:relative;width:var(--layout-page-width);height:720px;border:1px solid var(--color-surface-active);
+/* Edge to edge: the stage breaks out of the page column to the full viewport */
+.stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:580px;border-block:1px solid var(--color-surface-active);
   background-color:var(--color-bg);
   background-image:linear-gradient(var(--color-grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid-major) 1px,transparent 1px),
     linear-gradient(var(--color-grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid-minor) 1px,transparent 1px);
@@ -118,7 +119,7 @@ font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--color-ink)}
 .hero-text p.away{font-size:var(--font-size-base);color:var(--color-text-tertiary);margin:var(--space-2) 0 0}
 
 @media (max-width:1279px){
-  .stage{width:auto;height:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px 24px;padding:32px 16px 40px}
+  .stage{width:auto;margin-left:0;border:1px solid var(--color-surface-active);height:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px 24px;padding:32px 16px 40px}
   .specimen{position:relative;left:auto!important;top:auto!important;cursor:default;touch-action:auto;width:min(320px,100%)!important;animation:none}
   .stage-hint{display:none}
 }
@@ -133,3 +134,5 @@ font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--color-ink)}
 .hero-text .hl{transition:color var(--duration-base) ease}
 .hero-text .hl-curiosity:hover{color:var(--color-highlight-curiosity)}
 .hero-text .hl-systems:hover{color:var(--color-highlight-systems)}
+
+body{overflow-x:clip}

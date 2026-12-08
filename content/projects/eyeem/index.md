@@ -57,11 +57,6 @@ The company was under pressure, so we needed to move fast and effectively. We pr
 </a>
 <p class="photo-footnote">Identifying Data take-aways and UI pain points on the Cart & Checkout flow</p>
 
-<a href="images/eyeem-user-flow-figma-study.png" class="lightbox">
-  <img src="images/eyeem-user-flow-figma-study.png" alt="EyeEm User Flow for logged out in Figma">
-</a>
-<p class="photo-footnote">Screenshot from the user flow analysis in Figma</p>
-
 ### UX Exploration
 
 #### Cart Page
@@ -209,7 +204,6 @@ Here are some live examples:
 
 ![EyeEm Web](images/eyeem-creative-trends.jpg)
 <a href="https://creativetrends.eyeem.com/" target="_blank">creativetrends.eyeem.com<span class="fi" style="background-image: url(/images/ext-link.svg)"></span></a>
-
 
 ### Learnings
 

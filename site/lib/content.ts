@@ -61,9 +61,25 @@ export function listCases(): CaseMeta[] {
     .sort((a, b) => a.weight - b.weight);
 }
 
+// Images in the markdown that the new site draws as HTML instead (components/visuals).
+// The markdown stays untouched so the Hugo site keeps showing the image until the switch.
+const VISUALS: Record<string, string> = {
+  "skoove-flow-before.png": "skoove-flow",
+  "skoove-references.png": "skoove-references",
+  "mondly-lto-process.png": "mondly-lto",
+  "seasonal-campaigns-user-flow.png": "mondly-flow",
+  "seasonal-campaigns-test-result.png": "mondly-test",
+  "eyeem-user-flow.png": "eyeem-flow",
+};
+function swapVisuals(html: string) {
+  return html.replace(/<a [^>]*class="lightbox"[^>]*>\s*<img [^>]*src="[^"]*\/([^"/]+)"[^>]*>\s*<\/a>/g,
+    (m, file: string) => VISUALS[file] ? `<div data-visual="${VISUALS[file]}"></div>` : m);
+}
+
 export async function getCase(slug: string): Promise<CaseDoc> {
   const { body, ...m } = meta(slug);
-  return { ...m, ...(await render(body, `/${slug}`)) };
+  const r = await render(body, `/${slug}`);
+  return { ...m, ...r, html: swapVisuals(r.html) };
 }
 
 export async function getAbout() {

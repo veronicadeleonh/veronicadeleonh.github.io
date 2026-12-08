@@ -1,7 +1,9 @@
 "use client";
 // Renders a case study's HTML and re-runs what Hugo ran on it: the inline
-// <script> blocks (before/after sliders) and GLightbox on .lightbox links.
+// <script> blocks (before/after sliders) and GLightbox on .lightbox links,
+// and mounts the HTML visuals into their [data-visual] slots.
 import { useEffect, useRef } from "react";
+import { VISUALS } from "./visuals";
 import "glightbox/dist/css/glightbox.min.css";
 
 export default function CaseBody({ html }: { html: string }) {
@@ -21,5 +23,15 @@ export default function CaseBody({ html }: { html: string }) {
     }
     return () => lb?.destroy();
   }, [html]);
-  return <div className="post-content" ref={ref} dangerouslySetInnerHTML={{ __html: html }} />;
+  // Split at the visual slots: markdown HTML chunks (display: contents) with the React visuals between them.
+  const parts = html.split(/<div data-visual="([a-z0-9-]+)"><\/div>/);
+  return (
+    <div className="post-content" ref={ref}>
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return <div key={i} className="md-chunk" dangerouslySetInnerHTML={{ __html: part }} />;
+        const V = VISUALS[part];
+        return V ? <V key={i} /> : null;
+      })}
+    </div>
+  );
 }

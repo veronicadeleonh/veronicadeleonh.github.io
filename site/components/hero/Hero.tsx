@@ -10,10 +10,10 @@ import "./hero.css";
 // Positions are for the 1200px stage (>= 1280px viewports); below that the
 // specimens flow in a wrap and can't be dragged.
 const SPECIMENS = [
-  { piece: <TimeMachine />, part: "time machine", left: 20, top: 40, width: 340 },
-  { piece: <VolcanoLayers />, part: "map layers", left: 400, top: 40, width: 240 },
-  { piece: <VolcanoFilters />, part: "filters", left: 640, top: 340, width: 270 },
-  { piece: <Journey />, part: "an object's journey", left: 930, top: 40, width: 250 },
+  { piece: <TimeMachine />, part: "time machine", left: "4%", top: 48, width: 340 },
+  { piece: <VolcanoLayers />, part: "map layers", left: "33%", top: 48, width: 240 },
+  { piece: <VolcanoFilters />, part: "filters", left: "55%", top: 250, width: 270 },
+  { piece: <Journey />, part: "an object's journey", left: "76%", top: 40, width: 250 },
 ];
 
 export default function Hero() {

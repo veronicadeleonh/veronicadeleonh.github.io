@@ -124,6 +124,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .case-head h1 { font-size: var(--font-size-hero); font-weight: var(--font-weight-medium); line-height: 1.2; margin: var(--space-3) 0 var(--space-2); text-wrap: balance; }
 .case-head .summary { color: var(--color-text-secondary); margin: 0 0 var(--space-5); font-size: var(--font-size-base); }
 .post-content { font-size: var(--font-size-base); line-height: 1.7; }
+.md-chunk { display: contents; }
 .post-content img { max-width: 100%; height: auto; display: block; margin: var(--space-3) 0; }
 .post-content h3 { font-size: var(--font-size-lg); margin: var(--space-6) 0 var(--space-2); scroll-margin-top: 80px; }
 .post-content h4 { font-size: var(--font-size-md); margin: var(--space-4) 0 var(--space-2); }
@@ -159,6 +160,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .case-layout .intro-details .fi { display: none; }
 .case-layout .intro-details + .intro-details::before, .ds-demo .intro-details + .intro-details::before { content: "·"; margin-left: var(--space-2); color: var(--color-text-tertiary); } /* the leading space in the markdown gives the gap after the dot */
 .case-layout .intro-details, .ds-demo .intro-details { white-space: nowrap; }
+/* Previous / next case at the end of a case study */
+.case-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-7); border-top: 1px solid var(--color-border); }
+.case-pager a { display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-4); text-decoration: none; color: var(--color-text); }
+.case-pager .pager-next { text-align: right; }
+.pager-label { font: var(--font-size-xs) var(--font-family-mono); color: var(--color-text-tertiary); }
+.pager-title { font-size: var(--font-size-md); font-weight: var(--font-weight-medium); line-height: 1.4; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--duration-fast); }
+.case-pager a:hover .pager-title { text-decoration-color: currentColor; }
+@media (max-width: 520px) { .case-pager { grid-template-columns: 1fr; } .case-pager .pager-next { text-align: left; } }
 /* Case content classes used in the markdown */
 .post-content h5 { font-size: var(--font-size-md); }
 .post-content a { font-weight: var(--font-weight-medium); }
@@ -167,13 +176,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .case-layout .no-margin-bottom { margin-bottom: 0; }
 .case-layout .photo-footnote { text-align: end; font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-top: calc(-1 * var(--space-3)); }
 .case-layout .fi { display: inline-block; width: 1em; height: 1em; vertical-align: middle; background: center / contain no-repeat; }
-.case-layout .box-notes, .ds-demo .box-notes { padding: var(--space-4); font-size: var(--font-size-md); margin: var(--space-4) 0; }
-@media (max-width: 700px) { .case-layout .box-notes { padding: var(--space-3); } }
-.case-layout .yellow-background, .ds-demo .yellow-background { background: var(--color-note-bg); }
+/* Notes: no fill, a 2px ink rule on the left */
+.case-layout .box-notes, .ds-demo .box-notes { padding: var(--space-1) 0 var(--space-1) var(--space-4); border-left: 2px solid var(--color-text); font-size: var(--font-size-md); margin: var(--space-5) 0; }
 .case-layout .numbering, .ds-demo .numbering { display: flex; gap: var(--space-2); align-items: center; padding-bottom: var(--space-2); }
 .case-layout .numbers, .ds-demo .numbers { flex: none; display: flex; justify-content: center; align-items: center; width: var(--space-4); height: var(--space-4); border-radius: 50%; background: var(--color-text); color: var(--color-bg); font-size: var(--font-size-tag); font-weight: var(--font-weight-bold); }
 .case-layout .numbers-label, .ds-demo .numbers-label { font-size: var(--font-size-md); }
-.case-layout .image-comparison-slider { margin-bottom: var(--space-5); max-width: 600px; }
+.case-layout .image-comparison-slider { margin-bottom: var(--space-5); }
 .case-layout .img-comparison-container { position: relative; width: 100%; }
 .case-layout .fade-img { position: absolute; top: 0; left: 0; opacity: 0; border: 1px solid var(--color-border); transition: opacity var(--duration-slow) ease; }
 .case-layout .fade-img.active { opacity: 1; z-index: 2; }
@@ -195,3 +203,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .case-toc a[aria-current="true"] { color: var(--color-text); border-left-color: var(--color-text); }
 /* Anchor targets from the nav land below the sticky nav */
 main section[id] { scroll-margin-top: 64px; }
+
+/* Basecase workflow illustration: SVG has a 601px intrinsic width, stretch it to the section */
+.case-layout img[src*="bc-demo-apps-brief"] { width: 100%; height: auto; }
