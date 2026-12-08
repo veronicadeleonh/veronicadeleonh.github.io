@@ -65,7 +65,7 @@ The company was under pressure, so we needed to move fast and effectively. We pr
   <img src="images/eyeem-ux-cart.png" alt="EyeEm UX Cart">
 </a>
 
-<div class="box-notes yellow-background yellow-border" style="margin-bottom: var(--space-4)">With a <strong>60% drop-off rate</strong> among <strong>logged-out users</strong> before reaching the authentication step, we wanted to identify the main pain points on the Cart page.</div>
+<div class="box-notes yellow-background yellow-border" style="margin-bottom: var(--space-4)">With <strong>60% of users dropping off on the Cart page</strong>, we wanted to identify its main pain points.</div>
 
 ##### Top Navigation
 
