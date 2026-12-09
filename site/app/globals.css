@@ -190,9 +190,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .case-layout .img-comparison-container { position: relative; width: 100%; }
 .case-layout .fade-img { position: absolute; top: 0; left: 0; opacity: 0; border: 1px solid var(--color-border); transition: opacity var(--duration-slow) ease; }
 .case-layout .fade-img.active { opacity: 1; z-index: 2; }
-.case-layout .controls button { width: 74px; padding: var(--space-1) var(--space-3); border: 0; background: var(--color-surface); font-size: var(--font-size-tag); transition: background var(--duration-base); }
+.case-layout .controls button { width: 74px; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); background: none; font: var(--font-weight-regular) var(--font-size-xs) / 1.5 var(--font-family-mono); transition: background var(--duration-base); }
 .case-layout .controls button:hover { background: var(--color-surface-hover); }
-.case-layout .controls button.active { background: var(--color-surface-active); font-weight: var(--font-weight-regular); }
+.case-layout .controls button.active { background: var(--color-surface-active); border: 1px solid var(--color-border); font-weight: var(--font-weight-regular); }
 /* Industry tags: outlined, mono, lowercase as written. One neutral style; the word names the industry. */
 .case-layout .tag, .ds-demo .tag { display: inline-block; padding: 2px var(--space-2); border: 1px solid var(--color-border-strong); background: none; color: var(--color-text-secondary); font: var(--font-weight-regular) var(--font-size-xs)/1.5 var(--font-family-mono); }
 /* Yellow note boxes: fill only */
