@@ -367,7 +367,7 @@ I grew up on a small Caribbean island, fascinated by computers, creativity, and 
 
 - After freelancing and co-founding a GbR, I moved to Berlin and joined **BaseCase**, where I transitioned from marketing design into **UX/UI** on a SaaS software team.
 
-- I later designed for **EyeEm** and **Mondly (Pearson)**, collaborating with cross-functional teams on global products in photography, language learning, and growth.
+- I later designed for **EyeEm** and **Mondly by Pearson**, collaborating with cross-functional teams on global products in photography, language learning, and growth.
 
 - Along the way, I completed bootcamps in **Full-Stack Web Development** and **Data Analytics** — blending design with code and data has become where I thrive.
 

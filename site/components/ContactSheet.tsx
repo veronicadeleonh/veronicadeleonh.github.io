@@ -23,8 +23,8 @@ export default function ContactSheet({ frames, source }: { frames: Frame[]; sour
           <h2 id="sheet-title" data-name="Section title" data-spec="text:--color-text|size:--font-size-lg">Film x Frontend</h2>
           <p>Analog snapshots from my travels, collected over the years.</p>
           <p>
-          The full archive lives on its own site, designed and built with React, Tailwind, Contentful and Vercel.
-          Click a frame to see it large, or <a href={source} target="_blank" rel="noopener">browse the archive ↗</a>
+          The full archive of my analog snaps lives on its own site, designed and built with React, Tailwind, Contentful and Vercel before the AI era.</p>
+          <p>Click a frame to see it large, or <a href={source} target="_blank" rel="noopener">browse the archive ↗</a>
           </p>
         </div>
       </div>

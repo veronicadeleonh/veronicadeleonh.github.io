@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { annotate } from "@/lib/redline";
 import { Journey, TimeMachine, VolcanoFilters, VolcanoLayers } from "./pieces";
+// @ts-ignore -- CSS side-effect import (Next.js handles this stylesheet)
 import "./hero.css";
 
 // Positions are for the 1200px stage (>= 1280px viewports); below that the
@@ -84,7 +85,7 @@ export default function Hero() {
           I design and build products that make complex data easy to read. Above, real pieces of three of my data projects, each with its own design system: hover one to see what it&apos;s made of.
         </p>
         <p className="away" data-name="Aside" data-c="--color-text-tertiary" data-spec="text:--color-text-tertiary|size:--font-size-base">
-          Away from the screen: travel, science and analog photography.
+          🌿 Away from the screen: I like to travel, write on paper and bring an analog camera with me.
         </p>
       </div>
     </section>

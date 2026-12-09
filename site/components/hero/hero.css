@@ -90,7 +90,7 @@ font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--color-ink)}
 .dl .chart:focus-visible{outline:2px solid var(--cursor);outline-offset:4px}
 
 /* ---------- Hero: stage of specimens on a cutting-mat mesh, headline underneath */
-.hero{max-width:calc(var(--layout-page-width) + 80px);margin:0 auto;padding:var(--space-4) var(--layout-page-gutter) var(--space-6)}
+.hero{max-width:calc(var(--layout-page-width) + 80px);margin:0 auto;padding:0 var(--layout-page-gutter) var(--space-6)}
 /* Edge to edge: the stage breaks out of the page column to the full viewport */
 .stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:580px;border-block:1px solid var(--color-surface-active);
   background-color:var(--color-bg);
