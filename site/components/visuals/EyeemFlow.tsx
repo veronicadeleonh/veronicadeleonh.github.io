@@ -21,11 +21,11 @@ const NOTES: Record<string, { stat: React.ReactNode; ideas: string[] }> = {
 
 function StepBox({ s, refFn }: { s: Step; refFn: (el: HTMLDivElement | null) => void }) {
   return (
-    <div className={`ve-step ve-${s.id}`} data-name="Flow step" data-spec="border:--color-text|chip:--color-surface|title:--color-text">
-      <p className="ve-title">{s.title}</p>
-      <div className="ve-box" ref={refFn}>
+    <div className={`ef-step ef-${s.id}`} data-name="Flow step" data-spec="border:--color-text|chip:--color-surface|title:--color-text">
+      <p className="ef-title">{s.title}</p>
+      <div className="ef-box" ref={refFn}>
         {s.items.map((it) => <span key={it} className="vf-chip">{it}</span>)}
-        <span className={s.bg === "Black" ? "ve-bg is-black" : "ve-bg"}>{s.bg} BG</span>
+        <span className={s.bg === "Black" ? "ef-bg is-black" : "ef-bg"}>{s.bg} BG</span>
       </div>
     </div>
   );
@@ -33,8 +33,8 @@ function StepBox({ s, refFn }: { s: Step; refFn: (el: HTMLDivElement | null) => 
 function Note({ id }: { id: string }) {
   const n = NOTES[id];
   return (
-    <aside className={`ve-note ve-note-${id}`} data-name="Annotation" data-spec="stat:--color-annotation|rule:--color-annotation|text:--color-text-secondary">
-      <p className="ve-stat">{n.stat}</p>
+    <aside className={`ef-note ef-note-${id}`} data-name="Annotation" data-spec="stat:--color-annotation|rule:--color-annotation|text:--color-text-secondary">
+      <p className="ef-stat">{n.stat}</p>
       <ul>{n.ideas.map((i) => <li key={i}>{i}</li>)}</ul>
     </aside>
   );
@@ -72,11 +72,11 @@ export default function EyeemFlow() {
 
   const set = (k: string) => (n: HTMLDivElement | null) => { boxes.current[k] = n; };
   return (
-    <figure className="ve" ref={wrap} aria-label="EyeEm Cart and Checkout flow: Homepage, Search, Cart, Checkout, Thank you. Logged-out users went from Cart to Authentication and, after logging in, were sent back to the Homepage instead of their cart.">
+    <figure className="ef" ref={wrap} aria-label="EyeEm Cart and Checkout flow: Homepage, Search, Cart, Checkout, Thank you. Logged-out users went from Cart to Authentication and, after logging in, were sent back to the Homepage instead of their cart.">
       {MAIN.slice(0, 3).map((s) => <StepBox key={s.id} s={s} refFn={set(s.id)} />)}
       <Note id="cart" />
-      <div className="ve-lane">
-        <span className="ve-lane-label">Logged-out users</span>
+      <div className="ef-lane">
+        <span className="ef-lane-label">Logged-out users</span>
         <StepBox s={AUTH} refFn={set("auth")} />
       </div>
       <Note id="auth" />
@@ -84,16 +84,16 @@ export default function EyeemFlow() {
       <Note id="checkout" />
       <StepBox s={MAIN[4]} refFn={set("thanks")} />
       {p && (
-        <svg className="ve-lines" width={p.w} height={p.h} aria-hidden="true">
+        <svg className="ef-lines" width={p.w} height={p.h} aria-hidden="true">
           <defs>
-            <marker id="ve-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--color-annotation)" strokeWidth="1.5" /></marker>
-            <marker id="ve-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--color-text-tertiary)" strokeWidth="1.5" /></marker>
+            <marker id="ef-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--color-annotation)" strokeWidth="1.5" /></marker>
+            <marker id="ef-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--color-text-tertiary)" strokeWidth="1.5" /></marker>
           </defs>
-          <path d={p.main} className="ve-path is-main" />
-          <path d={p.expected} className="ve-path is-muted" markerEnd="url(#ve-g)" />
-          <path d={p.detour} className="ve-path" markerEnd="url(#ve-a)" />
-          <path d={p.back} className="ve-path" markerEnd="url(#ve-a)" />
-          <path d={p.again} className="ve-path" markerEnd="url(#ve-a)" />
+          <path d={p.main} className="ef-path is-main" />
+          <path d={p.expected} className="ef-path is-muted" markerEnd="url(#ef-g)" />
+          <path d={p.detour} className="ef-path" markerEnd="url(#ef-a)" />
+          <path d={p.back} className="ef-path" markerEnd="url(#ef-a)" />
+          <path d={p.again} className="ef-path" markerEnd="url(#ef-a)" />
         </svg>
       )}
     </figure>
