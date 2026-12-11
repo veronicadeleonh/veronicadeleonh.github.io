@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./tokens.css";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import TokenPanel from "@/components/TokenPanel";
 
 export const metadata: Metadata = {
   title: "Verónica De León Hernández",
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           <a href="https://github.com/veronicadeleonh/veronicadeleonh.github.io/tree/main/site" target="_blank" rel="noopener">Source on GitHub</a>
         </footer>
+        <TokenPanel />
       </body>
     </html>
   );
