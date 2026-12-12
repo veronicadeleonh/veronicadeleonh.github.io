@@ -81,11 +81,11 @@ export default function Hero() {
         <h1 id="hero-title" data-name="Headline" data-spec="text:--color-text|font:--font-family-sans|size:--font-size-display">
           Product designer with <span className="hl hl-curiosity">technical curiosity</span> and <span className="hl hl-systems">systems thinking</span>.
         </h1>
-        <p className="sub" data-name="Intro" data-c="--color-text-secondary" data-spec="text:--color-text-secondary|size:--font-size-md|gap:--space-4">
-          I design and build products that make complex data easy to read. Above, real pieces of three of my data projects, each with its own design system: hover one to see what it&apos;s made of.
+        <p className="sub" data-name="Intro" data-c="--color-text-secondary" data-spec="text:--color-text-secondary|size:--font-size-base|gap:--space-4">
+          I design B2C products, from conversion and growth to design systems, and build my own projects in code. Above, real pieces of three of them, each with its own design system: hover one to see what it&apos;s made of.
         </p>
-        <p className="away" data-name="Aside" data-c="--color-text-tertiary" data-spec="text:--color-text-tertiary|size:--font-size-base">
-          🌿 Away from the screen: I like to travel, write on paper and bring an analog camera with me.
+        <p className="away" data-name="Aside" data-c="--color-text-tertiary" data-spec="text:--color-text-tertiary|size:--font-size-md">
+          🌿 When I am away from the screen I like to travel, write on paper and bring an analog camera with me.
         </p>
       </div>
     </section>

@@ -197,7 +197,7 @@ document.querySelectorAll('.image-comparison-slider').forEach(slider => {
   });
 });
 </script>
-]]></content:encoded></item><item><title>Improving ecommerce flows at EyeEm</title><link>http://localhost:1313/eyeem/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/eyeem/</guid><description>EyeEm · Product Design</description><content:encoded><![CDATA[<div class="intro-info">
+]]></content:encoded></item><item><title>Improving e-commerce flows at EyeEm</title><link>http://localhost:1313/eyeem/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/eyeem/</guid><description>EyeEm · Product Design</description><content:encoded><![CDATA[<div class="intro-info">
 <p><span class="tag green text-green">e-commerce</span></p>
 <p class="intro-description">I worked at EyeEm for 2+ years on the browser-based platform and the Webflow marketing site. When the team shrank, I partnered with the PM to hire new product designers, reviewing portfolios and interviewing candidates together.</p>
   <div class="intro-details-wrapper">
@@ -222,16 +222,12 @@ document.querySelectorAll('.image-comparison-slider').forEach(slider => {
   <img src="images/eyeem-user-flow.png" alt="EyeEm User Flow">
 </a>
 <p class="photo-footnote">Identifying Data take-aways and UI pain points on the Cart & Checkout flow</p>
-<a href="images/eyeem-user-flow-figma-study.png" class="lightbox">
-  <img src="images/eyeem-user-flow-figma-study.png" alt="EyeEm User Flow for logged out in Figma">
-</a>
-<p class="photo-footnote">Screenshot from the user flow analysis in Figma</p>
 <h3 id="ux-exploration">UX Exploration</h3>
 <h4 id="cart-page">Cart Page</h4>
 <a href="images/eyeem-ux-cart.png" class="lightbox">
   <img src="images/eyeem-ux-cart.png" alt="EyeEm UX Cart">
 </a>
-<div class="box-notes yellow-background yellow-border" style="margin-bottom: var(--space-4)">With a <strong>60% drop-off rate</strong> among <strong>logged-out users</strong> before reaching the authentication step, we wanted to identify the main pain points on the Cart page.</div>
+<div class="box-notes yellow-background yellow-border" style="margin-bottom: var(--space-4)">With <strong>60% of users dropping off on the Cart page</strong>, we wanted to identify its main pain points.</div>
 <h5 id="top-navigation">Top Navigation</h5>
 <p>The Cart page <strong>lacked EyeEm&rsquo;s familiar top navigation</strong>, which could make users feel as though they’d left our site, potentially impacting trust. We hypothesized that reintroducing the top navigation might improve user confidence and retention.</p>
 <h5 id="vat-calculations">VAT Calculations</h5>
