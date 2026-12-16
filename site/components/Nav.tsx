@@ -25,8 +25,8 @@ export default function Nav() {
       </button>
       <div id="nav-panel" className="nav-panel">
         <div className="nav-links">
-          <Link href="/#data" onClick={close}>Data Adventures</Link>
           <Link href="/#work" onClick={close}>Work</Link>
+          <Link href="/#data" onClick={close}>Data Adventures</Link>
           <Link href="/about/" onClick={close}>About</Link>
           <a href="#contact" onClick={close}>Contact</a>
         </div>

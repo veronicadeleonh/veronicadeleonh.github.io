@@ -4,6 +4,7 @@ layout: "skoove"
 url: "/skoove"
 summary: Skoove · Freelance Product Design
 weight: 1
+years: "2026"
 ShowToc: true
 TocOpen: true
 ShowPostNavLinks: true

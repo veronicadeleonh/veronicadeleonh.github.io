@@ -4,6 +4,7 @@ layout: "BaseCase"
 url: "/basecase"
 summary: Basecase · UX/UI & Marketing Designer
 weight: 4
+years: "2017–2020"
 ShowToc: true
 TocOpen: true
 ShowPostNavLinks: true

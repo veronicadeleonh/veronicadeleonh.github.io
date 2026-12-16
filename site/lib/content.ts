@@ -16,7 +16,7 @@ const ROOT = path.resolve(process.cwd(), "..");
 const PROJECTS = path.join(ROOT, "content", "projects");
 
 export type Heading = { id: string; text: string };
-export type CaseMeta = { slug: string; title: string; summary: string; weight: number; thumb: string | null };
+export type CaseMeta = { slug: string; title: string; summary: string; weight: number; thumb: string | null; years: string };
 export type CaseDoc = CaseMeta & { html: string; headings: Heading[] };
 export type Photo = { path: string; caption: string; city: string; country: string; year: number };
 const CTF = "https://images.ctfassets.net/kuqpmtu87g1u/";
@@ -49,6 +49,7 @@ function meta(slug: string): CaseMeta & { body: string } {
     title: data.title,
     summary: data.summary ?? "",
     weight: data.weight ?? 99,
+    years: data.years ? String(data.years) : "",
     thumb: cover ? `/${slug}/${cover.replace(/^\.?\//, "")}` : null,
     body: content,
   };
@@ -70,10 +71,18 @@ const VISUALS: Record<string, string> = {
   "seasonal-campaigns-user-flow.png": "mondly-flow",
   "seasonal-campaigns-test-result.png": "mondly-test",
   "eyeem-user-flow.png": "eyeem-flow",
+  // Intro images: the same HTML drawing as the case card thumbnail.
+  "skoove-intro.png": "skoove-thumb",
+  "mondly-intro.png": "mondly-thumb",
+  "eyeem-intro.png": "eyeem-thumb",
+  "basecase-intro.png": "basecase-thumb",
 };
 function swapVisuals(html: string) {
   return html.replace(/<a [^>]*class="lightbox"[^>]*>\s*<img [^>]*src="[^"]*\/([^"/]+)"[^>]*>\s*<\/a>/g,
-    (m, file: string) => VISUALS[file] ? `<div data-visual="${VISUALS[file]}"></div>` : m);
+    (m, file: string) => VISUALS[file] ? `<div data-visual="${VISUALS[file]}"></div>` : m)
+    // plain markdown images (the intro ones aren't wrapped in a lightbox)
+    .replace(/(?:<p>)?\s*<img [^>]*src="[^"]*\/([^"/]+)"[^>]*>\s*(?:<\/p>)?/g,
+      (m, file: string) => VISUALS[file] ? `<div data-visual="${VISUALS[file]}"></div>` : m);
 }
 
 export async function getCase(slug: string): Promise<CaseDoc> {

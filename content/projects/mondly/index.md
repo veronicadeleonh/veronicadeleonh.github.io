@@ -4,6 +4,7 @@ layout: "mondly"
 url: "/mondly"
 summary: Mondly · Growth & Senior Product Designer
 weight: 2
+years: "2023–2024"
 ShowToc: true
 TocOpen: true
 ShowPostNavLinks: true

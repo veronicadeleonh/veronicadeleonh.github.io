@@ -75,9 +75,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Home sections */
 .section { max-width: calc(var(--layout-page-width) + 80px); margin: 0 auto; padding: var(--space-6) var(--layout-page-gutter); }
-.section + .section { border-top: 1px solid var(--color-border); }
+.section { border-top: 1px solid var(--color-border); }
 .section > h2:first-child { scroll-margin-top: 80px; }
-.section h2 { font-size: var(--font-size-lg); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-1); }
+.section h2 { font-size: var(--font-size-hero); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-1); }
 .section .lede { color: var(--color-text-secondary); margin: 0 0 var(--space-4); font-size: var(--font-size-base); }
 
 .data-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-4); }
@@ -97,11 +97,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .data-card p { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-base); }
 .data-card .spec { margin: var(--space-3) 0 0; padding: 6px 0; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); font: var(--font-size-xs)/1.5 var(--font-family-mono); color: var(--color-text-secondary); }
 
-.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: var(--space-5) var(--space-4); }
-.case-card { text-decoration: none; display: block; }
+.case-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+/* List: small thumbnail on the left, years, title and summary on the right */
+.case-card { text-decoration: none; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-5); align-items: center; }
+.case-text { min-width: 0; }
+.case-card .case-text h3 { font-size: var(--font-size-xl); line-height: 1.25; text-wrap: balance; }
+.case-card .case-text .case-years { margin-top: 0; }
+@media (max-width: 700px) {
+  .case-card { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .case-card .case-text h3 { font-size: var(--font-size-lg); }
+}
 .case-card img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); transition: transform var(--duration-base); }
 .case-card:hover img { transform: translateY(-2px); }
-.case-card h3 { font-size: var(--font-size-md); font-weight: var(--font-weight-medium); margin: var(--space-3) 0 2px; }
+.case-card h3 { font-size: var(--font-size-lg); font-weight: var(--font-weight-medium); margin: var(--space-3) 0 2px; }
+.case-card .case-years { display: block; margin-top: var(--space-3); font: var(--font-size-xs) var(--font-family-mono); color: var(--color-text-tertiary); }
+.case-card .case-years + h3 { margin-top: var(--space-1); }
 .case-card p { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-base); }
 
 /* ---------- Case study + About */
