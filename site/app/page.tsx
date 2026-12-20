@@ -29,7 +29,7 @@ export default function Home() {
       </section>
       <section className="section" id="data" aria-labelledby="tda">
         <h2 id="tda" data-name="Section title" data-spec="text:--color-text|size:--font-size-hero">Tiny Data Adventures</h2>
-        <p className="lede">Making big, messy datasets accessible to everyone. AI-assisted, designed and built by me.</p>
+        <p className="lede">Complex topics turned into playful apps for curios non-epxerts. AI-assisted, designed and built by me.</p>
         <div className="data-grid">
           {data.map((p) => (
             <article key={p.url} className="data-card" data-name="Data project card" data-c="--color-text-secondary" data-spec="text:--color-text|meta:--color-text-secondary|badge:--color-accent|gap:--space-4">

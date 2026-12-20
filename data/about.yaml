@@ -23,6 +23,12 @@ path:
   intro:
   work:
     - {
+        years: 2026,
+        role: Freelance Senior Product Designer,
+        org: Skoove,
+        href: "https://skoove.com/",
+      }
+    - {
         years: 2023–2024,
         role: Growth & Senior Product Designer,
         org: Mondly by Pearson,
