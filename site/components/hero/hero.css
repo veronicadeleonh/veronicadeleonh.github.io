@@ -6,24 +6,45 @@
 
 
 .p-dl{--gray-0:#ffffff;--gray-200:#d8e0e5;--gray-250:#d3dde4;--gray-500:#6d8394;--gray-600:#5f6b76;--gray-700:#4a5763;--gray-900:#18222b;
---amber-600:#b57500;--amber-700:#966100;--violet-400:#9284dc;--violet-500:#7467d0;--violet-800:#40349a;
+--amber-600:#b57500;--amber-700:#966100;--green-300:#8fd3b0;--green-800:#0b6b50;--orange-700:#c4461f;
+--violet-400:#9284dc;--violet-500:#7467d0;--violet-800:#40349a;
 --surface:var(--gray-0);--line:var(--gray-200);--text:var(--gray-900);--text-2:var(--gray-700);--text-3:var(--gray-600);
 --cursor:var(--amber-600);--accent-text:var(--amber-700);--area:var(--gray-250);--area-edge:var(--gray-500);
+--period-tri:var(--violet-400);--period-jur:var(--violet-500);--period-cre:var(--violet-800);
+--diet-carn:var(--orange-700);--diet-herb:var(--green-800);--diet-herb-fill:var(--green-300);
 --radius-lg:14px;--space-4:16px;--shadow-md:0 8px 24px color-mix(in srgb,var(--gray-900) 12%,transparent);
 font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--text)}
-.dl{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:var(--space-4) 18px 14px}
-.dl .cap{font:700 11px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin:0 0 10px}
-.dl .top{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:12px}
-.dl .big{font:700 52px/0.9 "IBM Plex Sans",system-ui,sans-serif;color:var(--cursor);font-variant-numeric:tabular-nums}
-.dl .sub{font-size:12px;color:var(--text-2);margin-top:4px}
-.dl .per{font-weight:600;font-size:15px;margin-top:2px}
-.dl svg.sil{width:84px;height:34px;justify-self:end;fill:var(--text)}
-.dl .gen{font-size:12px;color:var(--text-2);margin:12px 0 4px}.dl .gen b{color:var(--text);font-weight:700}
-.dl .chart{position:relative;height:74px;cursor:ew-resize}
-.dl .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.dl .ax{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-top:4px}
-.dl .credit{font-size:10px;color:var(--text-3);margin-top:8px}
-
+.dl{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:var(--space-4) 16px 12px}
+.dl .top{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
+.dl .pick{margin:0;width:76px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.dl .sil{display:block;width:76px;height:30px;background:var(--text);-webkit-mask:var(--src) right bottom/contain no-repeat;mask:var(--src) right bottom/contain no-repeat}
+.dl .sil.none{background:none}
+.dl .pick figcaption{font-size:9.5px;color:var(--text-3)}
+.dl .row.pick .fam{text-decoration:underline;text-decoration-color:var(--cursor);text-underline-offset:2px}
+.dl .now{margin:0;font-size:18px;white-space:nowrap;line-height:1.15}.dl .now b{font-weight:700;color:var(--accent-text);font-variant-numeric:tabular-nums}
+.dl .gen{font-size:11px;color:var(--text-2);margin:4px 0 12px}.dl .gen b{color:var(--text);font-weight:700}
+.dl .when{position:relative;cursor:ew-resize;--name:96px}
+.dl .when:focus-visible{outline:2px solid var(--cursor);outline-offset:4px}
+.dl .row{display:grid;grid-template-columns:var(--name) 1fr;align-items:center;height:17px}
+.dl .row.head{height:auto;margin-bottom:6px}
+.dl .tr{position:relative;height:100%}
+.dl .row.head .tr{height:64px}
+.dl .area-svg{position:absolute;left:0;top:0;width:100%;height:46px;overflow:visible}
+.dl .area{fill:var(--area);stroke:var(--area-edge);stroke-width:1}
+.dl .bands{position:absolute;left:0;right:0;top:46px;height:18px}
+.dl .band{position:absolute;top:0;height:100%;padding:0 5px;overflow:hidden;white-space:nowrap;font:600 9.5px/18px "IBM Plex Sans",system-ui,sans-serif;color:#fff;border-left:1px solid var(--surface)}
+.dl .band.p0{background:var(--period-tri)}.dl .band.p1{background:var(--period-jur)}.dl .band.p2{background:var(--period-cre)}
+.dl .fam{font-size:10px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.dl .row.on .fam{color:var(--text);font-weight:600}
+.dl .bar{position:absolute;top:50%;height:7px;transform:translateY(-50%);border-radius:4px;opacity:.45;border:1px solid transparent}
+.dl .bar.carn{background:var(--diet-carn)}.dl .bar.herb{background:var(--diet-herb-fill);border-color:var(--diet-herb)}
+.dl .row.on .bar{opacity:1}
+.dl .cur-wrap{position:absolute;top:0;bottom:0;left:var(--name);right:0;pointer-events:none}
+.dl .cur{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--cursor)}
+.dl .legend{display:flex;align-items:center;gap:4px;margin:10px 0 0;font-size:10px;color:var(--text-2)}
+.dl .legend span{margin-left:auto;color:var(--text-3)}
+.dl .credit{margin:4px 0 0;font-size:9.5px;line-height:1.35;color:var(--text-3)}
+.dl .k{display:inline-block;width:8px;height:8px;border-radius:2px}.dl .k.carn{background:var(--diet-carn)}.dl .k.herb{background:var(--diet-herb-fill);border:1px solid var(--diet-herb)}
 
 .p-ve{--color-ember-100:#ff6432;--color-ember-60:rgba(255,100,50,.6);--color-white-100:#fff;--color-text-primary:#fff;--color-text-secondary:rgba(255,255,255,.8);--color-text-subtle:rgba(255,255,255,.5);
 --color-surface-overlay-soft:rgba(12,12,22,.9);--color-surface-raised:rgba(255,255,255,.06);--color-border-default:rgba(255,255,255,.1);--color-border-strong:rgba(255,255,255,.15);
@@ -82,12 +103,6 @@ font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--color-ink)}
 .ov{position:absolute;inset:0;pointer-events:none;z-index:15}
 
 
-/* Deep Lineages chart marks: product tokens applied as CSS so they follow the scope */
-.dl .chart .area{fill:var(--area);stroke:var(--area-edge);stroke-width:1}
-.dl .chart .band.b1{fill:var(--violet-400)}.dl .chart .band.b2{fill:var(--violet-500)}.dl .chart .band.b3{fill:var(--violet-800)}
-.dl .chart .cur{stroke:var(--cursor);stroke-width:2}
-.dl .chart .cursor-dot{fill:var(--cursor);stroke:#fff;stroke-width:1.5}
-.dl .chart:focus-visible{outline:2px solid var(--cursor);outline-offset:4px}
 
 /* ---------- Hero: stage of specimens on a cutting-mat mesh, headline underneath */
 .hero{max-width:calc(var(--layout-page-width) + 80px);margin:0 auto;padding:0 var(--layout-page-gutter) var(--space-6)}
