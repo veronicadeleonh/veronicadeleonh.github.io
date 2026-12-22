@@ -71,12 +71,13 @@ function applyLab(lab: Lab) {
 }
 
 /** A random colour that still passes AA (4.5:1) against `bg`. */
-function accessibleRandom(bg: number[]): string {
-  const h = Math.floor(Math.random() * 360), s = 55 + Math.random() * 35;
+/** A colour that passes `min` contrast against `bg`; random hue and saturation unless given. */
+function accessibleRandom(bg: number[], sat?: number, hue?: number, min = 4.6): string {
+  const h = hue ?? Math.floor(Math.random() * 360), s = sat ?? 55 + Math.random() * 35;
   const dark = ratio([0, 0, 0], bg) > ratio([255, 255, 255], bg); // light background → darken
-  for (let l = dark ? 50 : 55; l >= 5 && l <= 95; l += dark ? -2 : 2) {
+  for (let l = dark ? 50 : 55; l >= 2 && l <= 98; l += dark ? -2 : 2) {
     const rgb = hslToRgb(h, s, l);
-    if (ratio(rgb, bg) >= 4.6) return "#" + rgb.map((x) => x.toString(16).padStart(2, "0")).join("");
+    if (ratio(rgb, bg) >= min) return "#" + rgb.map((x) => x.toString(16).padStart(2, "0")).join("");
   }
   return dark ? "#000000" : "#ffffff";
 }
@@ -131,11 +132,18 @@ export default function TokenPanel() {
     window.dispatchEvent(new Event("themechange")); // hero redlines and charts re-read colours
   };
   const setColor = (name: string, v: string) => { const t = theme(); update({ ...lab, [t]: { ...lab[t], [name]: v } }); };
+  // Shuffle a whole palette: a tinted page and its text, then accents. Every text role keeps AA (4.5:1) on the new page.
   const shuffle = () => {
     const t = theme();
-    const bg = parse(tokenColor("--color-bg", document.body)).slice(0, 3);
-    const picks: Record<string, string> = {};
-    ["--color-accent", "--color-highlight-curiosity", "--color-highlight-systems", "--color-annotation"].forEach((n) => { picks[n] = accessibleRandom(bg); });
+    const h = Math.floor(Math.random() * 360);
+    const bgRgb = t === "dark" ? hslToRgb(h, 18 + Math.random() * 20, 7 + Math.random() * 6) : hslToRgb(h, 35 + Math.random() * 45, 93 + Math.random() * 4);
+    const toHex = (rgb: number[]) => "#" + rgb.map((x) => x.toString(16).padStart(2, "0")).join("");
+    const picks: Record<string, string> = {
+      "--color-bg": toHex(bgRgb),
+      "--color-text": accessibleRandom(bgRgb, 12, h, 7),
+      "--color-text-secondary": accessibleRandom(bgRgb, 12, h, 4.6),
+    };
+    ["--color-accent", "--color-highlight-curiosity", "--color-highlight-systems", "--color-annotation"].forEach((n) => { picks[n] = accessibleRandom(bgRgb); });
     update({ ...lab, [t]: { ...lab[t], ...picks } });
   };
   const reset = () => update(EMPTY);
