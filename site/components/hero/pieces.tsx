@@ -18,65 +18,49 @@ export function Piece({ name, spec, textToken, contrastOn, className, children }
   );
 }
 
-// ---------- Deep Lineages · "When did they live?" (an excerpt of the light theme)
+// ---------- Deep Lineages · a simple excerpt of "When did they live?" (light theme)
 const FAMILIES: [string, "carn" | "herb", number, number][] = [
-  ["Coelophysidae", "carn", 237, 174.7], ["Plateosauridae", "herb", 237, 201.4], ["Stegosauridae", "herb", 174.7, 100.5],
-  ["Brachiosauridae", "herb", 161.5, 110.1], ["Spinosauridae", "carn", 143.1, 72.2], ["Tyrannosauridae", "carn", 89.8, 66],
-  ["Hadrosauridae", "herb", 100.5, 66],
+  ["Coelophysidae", "carn", 237, 174.7], ["Stegosauridae", "herb", 174.7, 100.5],
+  ["Spinosauridae", "carn", 143.1, 72.2], ["Tyrannosauridae", "carn", 89.8, 66],
 ];
 const BANDS: [string, number, number][] = [["Triassic", 252, 201.4], ["Jurassic", 201.4, 143.1], ["Cretaceous", 143.1, 66]];
 /** PhyloPic silhouettes, copied from Deep Lineages (data/processed/silhouettes), with their credit. */
 const SIL: Record<string, [string, string]> = {
-  Coelophysidae: ["Emily Willoughby", "CC BY-SA 3.0"], Plateosauridae: ["Scott Hartman", "CC BY-NC-SA 3.0"],
-  Stegosauridae: ["Scott Hartman", "CC BY-NC-SA 3.0"], Brachiosauridae: ["Scott Hartman", "CC BY-NC-SA 3.0"],
-  Spinosauridae: ["Scott Hartman", "CC BY-NC-SA 3.0"], Tyrannosauridae: ["Craig Dylke", "CC0"], Hadrosauridae: ["Will Toosey", "CC BY 4.0"],
+  Coelophysidae: ["Emily Willoughby", "CC BY-SA 3.0"], Stegosauridae: ["Scott Hartman", "CC BY-NC-SA 3.0"],
+  Spinosauridae: ["Scott Hartman", "CC BY-NC-SA 3.0"], Tyrannosauridae: ["Craig Dylke", "CC0"],
 };
 
 export function TimeMachine() {
   const [ma, setMa] = useState(68);
   const track = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(220);
   const down = useRef(false);
-  const H = 46;
-
-  useEffect(() => {
-    const el = track.current!;
-    const ro = new ResizeObserver(() => setW(el.clientWidth));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const max = Math.max(...DIVERSITY);
-  const X = (m: number) => ((252 - m) / 186) * w;
-  const Y = (v: number) => H - 1 - (v / max) * (H - 4);
-  const pts = DIVERSITY.map((v, i) => `${X(252 - i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  const pct = (m: number) => ((252 - m) / 186) * 100;
   const period = (PERIODS.find(([, a, b]) => ma <= a && ma >= b) ?? PERIODS[7])[0];
   const set = (clientX: number) => {
     const r = track.current!.getBoundingClientRect();
     setMa(Math.round(252 - Math.min(Math.max((clientX - r.left) / r.width, 0), 1) * 186));
   };
-  const aliveFams = FAMILIES.filter(([, , a, b]) => ma <= a && ma >= b);
-  const alive = aliveFams.length;
   // The followed family: the one alive now that appeared most recently (Tyrannosauridae at 68 Ma).
-  const pick = aliveFams.length ? [...aliveFams].sort((p, q) => p[2] - q[2])[0][0] : null;
+  // Diversity area in a 186 × 40 box, stretched to the track's width.
+  const max = Math.max(...DIVERSITY);
+  const area = `0,40 ${DIVERSITY.map((v, i) => `${i},${(40 - (v / max) * 38).toFixed(1)}`).join(" ")} 186,40`;
+  const alive = FAMILIES.filter(([, , a, b]) => ma <= a && ma >= b);
+  const pick = alive.length ? [...alive].sort((p, q) => p[2] - q[2])[0][0] : null;
 
   return (
     <Piece className="p-dl dl"
       name="Deep Lineages · When did they live?" textToken="--text-2"
       spec="surface:--surface|cursor:--cursor|area:--area|period:--period-*|carnivore:--diet-carn|herbivore:--diet-herb-fill|radius:--radius-lg">
       <div className="top">
-        <div>
-          <p className="now"><b>{ma} Ma</b> · {period}</p>
-          <p className="gen"><b>{DIVERSITY[252 - ma]}</b> genera on record</p>
-        </div>
+        <p className="now"><b>{ma} Ma</b><br />{period}</p>
         <figure className="pick" aria-live="polite">
           {pick ? <i className="sil" style={{ ["--src" as string]: `url(/images/dl-sil/${pick}.svg)` }} role="img" aria-label={`${pick} silhouette`} /> : <i className="sil none" aria-hidden="true" />}
-          <figcaption>{pick ?? "none of these yet"}</figcaption>
+          <figcaption>{pick ?? "no dinosaurs yet"}</figcaption>
         </figure>
       </div>
-      <div className="when no-drag" role="slider" tabIndex={0} aria-label="Time, millions of years ago"
+      <div className="when no-drag" ref={track} role="slider" tabIndex={0} aria-label="Time, millions of years ago"
         aria-valuemin={66} aria-valuemax={252} aria-valuenow={ma}
-        aria-valuetext={`${ma} million years ago, ${period}: ${alive} of these ${FAMILIES.length} families alive`}
+        aria-valuetext={`${ma} million years ago, ${period}${pick ? `, ${pick}` : ""}`}
         onPointerDown={(e) => { down.current = true; e.currentTarget.setPointerCapture(e.pointerId); set(e.clientX); }}
         onPointerMove={(e) => down.current && set(e.clientX)}
         onPointerUp={() => (down.current = false)}
@@ -84,27 +68,20 @@ export function TimeMachine() {
           if (e.key === "ArrowLeft") { setMa((m) => Math.min(252, m + 1)); e.preventDefault(); }
           if (e.key === "ArrowRight") { setMa((m) => Math.max(66, m - 1)); e.preventDefault(); }
         }}>
-        <div className="row head"><span />
-          <div className="tr" ref={track}>
-            <svg className="area-svg" aria-hidden="true"><polygon className="area" points={`0,${H - 1} ${pts} ${w},${H - 1}`} /></svg>
-            <div className="bands" aria-hidden="true">
-              {BANDS.map(([n, a2, b2], i) => <span key={n} className={`band p${i}`} style={{ left: X(a2), width: X(b2) - X(a2) }}>{n}</span>)}
-            </div>
-          </div>
+        <svg className="area-svg" viewBox="0 0 186 40" preserveAspectRatio="none" aria-hidden="true">
+          <polygon className="area" points={area} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <div className="bands" aria-hidden="true">
+          {BANDS.map(([n, a2, b2], i) => <span key={n} className={`band p${i}`} style={{ left: `${pct(a2)}%`, width: `${pct(b2) - pct(a2)}%` }}>{n}</span>)}
         </div>
-        {FAMILIES.map(([n, diet, a2, b2]) => {
-          const on = ma <= a2 && ma >= b2;
-          return (
-            <div key={n} className={`row${on ? " on" : ""}${n === pick ? " pick" : ""}`} aria-hidden="true">
-              <span className="fam">{n}</span>
-              <div className="tr"><i className={`bar ${diet}`} style={{ left: X(a2), width: Math.max(X(b2) - X(a2), 3) }} /></div>
-            </div>
-          );
-        })}
-        <div className="cur-wrap" aria-hidden="true"><span className="cur" style={{ left: X(ma) }} /></div>
+        <div className="bars" aria-hidden="true">
+          {FAMILIES.map(([n, diet, a2, b2]) => (
+            <i key={n} className={`bar ${diet}${n === pick ? " on" : ""}`} style={{ left: `${pct(a2)}%`, width: `${pct(b2) - pct(a2)}%` }} />
+          ))}
+        </div>
+        <span className="cur" aria-hidden="true" style={{ left: `${pct(ma)}%` }} />
       </div>
-      <p className="legend"><i className="k carn" /> carnivore <i className="k herb" /> herbivore <span>drag the chart</span></p>
-      <p className="credit">Data: Paleobiology Database{pick && <> · Silhouette: {SIL[pick][0]}, PhyloPic ({SIL[pick][1]})</>}</p>
+      <p className="credit"><b>{DIVERSITY[252 - ma]}</b> genera on record · drag the timeline · Data: Paleobiology Database{pick && <> · Silhouette: {SIL[pick][0]}, PhyloPic ({SIL[pick][1]})</>}</p>
     </Piece>
   );
 }
