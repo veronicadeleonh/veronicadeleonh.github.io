@@ -81,6 +81,16 @@ function accessibleRandom(bg: number[], sat?: number, hue?: number, min = 4.6): 
   }
   return dark ? "#000000" : "#ffffff";
 }
+/** The colour closest to `bg` (same hue, low saturation) that just reaches `min` contrast: for borders and quiet text. */
+function nearest(bg: number[], h: number, min: number): string {
+  const bl = rgbToHsl(bg)[2];
+  const dark = ratio([0, 0, 0], bg) > ratio([255, 255, 255], bg);
+  for (let l = bl; l >= 0 && l <= 100; l += dark ? -1 : 1) {
+    const rgb = hslToRgb(h, 10, l);
+    if (ratio(rgb, bg) >= min) return "#" + rgb.map((x) => x.toString(16).padStart(2, "0")).join("");
+  }
+  return dark ? "#000000" : "#ffffff";
+}
 function hslToRgb(h: number, s: number, l: number) {
   s /= 100; l /= 100;
   const k = (n: number) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
@@ -96,6 +106,9 @@ export default function TokenPanel() {
   const [lab, setLab] = useState<Lab>(EMPTY);
   const [values, setValues] = useState<Record<string, string>>({});
   const [mounted, setMounted] = useState(false);
+  const [picking, setPicking] = useState<string | null>(null);
+  const pickingRef = useRef<string | null>(null);
+  pickingRef.current = picking;
   const ov = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -136,14 +149,25 @@ export default function TokenPanel() {
   const shuffle = () => {
     const t = theme();
     const h = Math.floor(Math.random() * 360);
-    const bgRgb = t === "dark" ? hslToRgb(h, 18 + Math.random() * 20, 7 + Math.random() * 6) : hslToRgb(h, 35 + Math.random() * 45, 93 + Math.random() * 4);
+    // Either a deep tinted page or a light one, whatever the current theme: text and accents follow.
+    const darkPage = Math.random() < 0.5;
+    const bgRgb = darkPage ? hslToRgb(h, 18 + Math.random() * 25, 7 + Math.random() * 7) : hslToRgb(h, 35 + Math.random() * 45, 93 + Math.random() * 4);
     const toHex = (rgb: number[]) => "#" + rgb.map((x) => x.toString(16).padStart(2, "0")).join("");
     const picks: Record<string, string> = {
       "--color-bg": toHex(bgRgb),
       "--color-text": accessibleRandom(bgRgb, 12, h, 7),
       "--color-text-secondary": accessibleRandom(bgRgb, 12, h, 4.6),
+      "--color-text-tertiary": nearest(bgRgb, h, 3.2),
+      "--color-border": nearest(bgRgb, h, 1.25),
+      "--color-border-strong": nearest(bgRgb, h, 1.9),
+      "--color-surface": nearest(bgRgb, h, 1.06),
+      "--color-surface-hover": nearest(bgRgb, h, 1.14),
+      "--color-surface-active": nearest(bgRgb, h, 1.25),
+      "--color-grid-minor": darkPage ? "#ffffff0d" : "#0000000d",
+      "--color-grid-major": darkPage ? "#ffffff1a" : "#0000001a",
     };
     ["--color-accent", "--color-highlight-curiosity", "--color-highlight-systems", "--color-annotation"].forEach((n) => { picks[n] = accessibleRandom(bgRgb); });
+    picks["--color-on-accent"] = picks["--color-bg"]; // text on the accent: the page colour, so it keeps the same AA ratio
     update({ ...lab, [t]: { ...lab[t], ...picks } });
   };
   const reset = () => update(EMPTY);
@@ -181,13 +205,22 @@ export default function TokenPanel() {
   }, [spec]);
   useEffect(() => { if (spec) requestAnimationFrame(() => autospec()); }, [pathname, spec]);
 
+  // Click outside the open colour editor (and its swatch) closes it.
+  useEffect(() => {
+    if (!picking) return;
+    const onDown = (e: PointerEvent) => { if (!(e.target as Element).closest?.(".tp-row-wrap.open")) setPicking(null); };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [picking]);
+  useEffect(() => { if (!open) setPicking(null); }, [open]);
+
   // Open: focus into the panel; Esc closes; Tab stays inside; focus returns to the button.
   useEffect(() => {
     if (!open) return;
     const p = panel.current!;
     p.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setOpen(false); return; }
+      if (e.key === "Escape") { if (pickingRef.current) { setPicking(null); return; } setOpen(false); return; }
       if (e.key !== "Tab") return;
       const f = [...p.querySelectorAll<HTMLElement>("button, input, a[href]")].filter((x) => !x.hasAttribute("disabled"));
       if (!f.length) return;
@@ -216,7 +249,7 @@ export default function TokenPanel() {
       <div className="spec-layer" ref={ov} aria-hidden="true" />
       {!open && (
         <button ref={btn} type="button" className="tp-fab" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-          <span aria-hidden="true">{"{ }"}</span> Design tokens
+          <svg className="tp-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M13 4h1M2 12h3M9 12h5M11 2v4M7 10v4" /></svg> Customize this site
           {(spec || edited) && <i className="tp-dot" aria-label={spec ? "Inspect is on" : "Tokens edited"} />}
         </button>
       )}
@@ -242,13 +275,18 @@ export default function TokenPanel() {
               {EDITABLE.map(({ name, label, on }) => {
                 const v = values[name] || "#000000";
                 const c = on && values[on] ? ratio(parse(hexToRgb(v)), parse(hexToRgb(values[on]))) : null;
+                const isOpen = picking === name;
                 return (
-                  <label key={name} className="tp-row">
-                    <input type="color" value={v} onChange={(e) => setColor(name, e.target.value)} aria-label={`${label} colour`} />
-                    <span className="tp-name">{name.replace("--color-", "")}<small>{label}</small></span>
-                    <span className="tp-val">{v}</span>
-                    {c === null ? <span /> : <b className={c >= 4.5 ? "ok" : "no"} title={`against ${on}`}>{c.toFixed(1)} {grade(c)}</b>}
-                  </label>
+                  <div key={name} className={isOpen ? "tp-row-wrap open" : "tp-row-wrap"}>
+                    <div className="tp-row">
+                      <button type="button" className="tp-swatch" style={{ background: v }} aria-expanded={isOpen} aria-controls={`tp-pick-${name}`}
+                        aria-label={`Edit ${label} colour, ${v}`} onClick={() => setPicking(isOpen ? null : name)} />
+                      <span className="tp-name">{name.replace("--color-", "")}<small>{label}</small></span>
+                      <span className="tp-val">{v}</span>
+                      {c === null ? <span /> : <b className={c >= 4.5 ? "ok" : "no"} title={`against ${on}`}>{c.toFixed(1)} {grade(c)}</b>}
+                    </div>
+                    {isOpen && <ColorEditor id={`tp-pick-${name}`} label={label} value={v} onChange={(x) => setColor(name, x)} />}
+                  </div>
                 );
               })}
               <p className="tp-group">scale</p>
@@ -261,7 +299,10 @@ export default function TokenPanel() {
                 <input type="range" min={0.5} max={1.5} step={0.125} value={lab.space} onChange={(e) => update({ ...lab, space: +e.target.value })} />
               </label>
               <div className="tp-actions">
-                <button type="button" className="ib" onClick={shuffle}>Shuffle, still AA</button>
+                <button type="button" className="ib tp-shuffle" onClick={shuffle}>
+                  <svg className="tp-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5h3c2 0 3 1 4 3.5s2 3.5 4 3.5h2M12.5 9.5l2 2-2 2M1.5 11.5h3c1 0 1.8-.3 2.4-1M9.1 5.5c.6-.7 1.4-1 2.4-1h3M12.5 2.5l2 2-2 2" /></svg>
+                  Shuffle, still AA
+                </button>
                 <button type="button" className="ib" onClick={reset} disabled={!edited}>Reset</button>
                 <a href="/design/" className="tp-link">Full system →</a>
               </div>
@@ -293,6 +334,49 @@ export default function TokenPanel() {
       )}
     </>,
     document.body,
+  );
+}
+
+function rgbToHsl([r, g, b]: number[]) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, Math.round(l * 100)];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [Math.round((h * 60 + 360) % 360), Math.round(s * 100), Math.round(l * 100)];
+}
+
+/** In-panel colour editor: hue, saturation and lightness sliders plus a hex field. Replaces the native picker,
+    which on macOS opens a system window that only closes with its own X. */
+function ColorEditor({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (hex: string) => void }) {
+  const [hsl, setHsl] = useState(() => rgbToHsl(parse(hexToRgb(value)).slice(0, 3)));
+  const [text, setText] = useState(value);
+  const toHex = (h: number, s: number, l: number) => "#" + hslToRgb(h, s, l).map((x) => x.toString(16).padStart(2, "0")).join("");
+  // Follow outside changes (Shuffle, Reset) without fighting the sliders' own rounding.
+  useEffect(() => {
+    setText(value);
+    if (toHex(hsl[0], hsl[1], hsl[2]) !== value) setHsl(rgbToHsl(parse(hexToRgb(value)).slice(0, 3)));
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  const set = (i: number, n: number) => { const next = [...hsl]; next[i] = n; setHsl(next); onChange(toHex(next[0], next[1], next[2])); };
+  const commit = () => {
+    const m = text.trim().match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i);
+    if (!m) { setText(value); return; }
+    const h6 = m[1].length === 3 ? m[1].split("").map((c) => c + c).join("") : m[1];
+    const hex = "#" + h6.toLowerCase();
+    setHsl(rgbToHsl(parse(hexToRgb(hex)).slice(0, 3))); onChange(hex);
+  };
+  const [h, s, l] = hsl;
+  return (
+    <div id={id} className="tp-pick" role="group" aria-label={`${label} colour`}>
+      <label><span>hue</span><input type="range" min={0} max={360} value={h} onChange={(e) => set(0, +e.target.value)}
+        style={{ ["--track" as string]: "linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }} /></label>
+      <label><span>saturation</span><input type="range" min={0} max={100} value={s} onChange={(e) => set(1, +e.target.value)}
+        style={{ ["--track" as string]: `linear-gradient(90deg,${toHex(h, 0, l)},${toHex(h, 100, l)})` }} /></label>
+      <label><span>lightness</span><input type="range" min={0} max={100} value={l} onChange={(e) => set(2, +e.target.value)}
+        style={{ ["--track" as string]: `linear-gradient(90deg,#000,${toHex(h, s, 50)},#fff)` }} /></label>
+      <label><span>hex</span><input type="text" value={text} spellCheck={false} maxLength={7} onChange={(e) => setText(e.target.value)}
+        onBlur={commit} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); commit(); } }} /></label>
+    </div>
   );
 }
 
