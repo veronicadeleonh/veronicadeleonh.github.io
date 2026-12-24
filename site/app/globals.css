@@ -265,3 +265,8 @@ main section[id] { scroll-margin-top: 64px; }
 .tp-pick input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 16px; background: var(--color-bg); border: 1.5px solid var(--color-text); cursor: pointer; }
 .tp-pick input[type="range"]::-moz-range-thumb { width: 8px; height: 16px; background: var(--color-bg); border: 1.5px solid var(--color-text); border-radius: 0; cursor: pointer; }
 .tp-pick input[type="text"] { width: 90px; padding: 2px var(--space-1); border: 1px solid var(--color-border-strong); background: var(--color-bg); color: var(--color-text); font: inherit; }
+.tp-seg { display: flex; border: 1px solid var(--color-border-strong); }
+.tp-seg button { flex: 1; padding: 2px var(--space-1); background: none; border: 0; font: inherit; color: var(--color-text-secondary); }
+.tp-seg button + button { border-left: 1px solid var(--color-border-strong); }
+.tp-seg button[aria-checked="true"] { background: var(--color-text); color: var(--color-bg); }
+.tp-range input:disabled { opacity: .35; }

@@ -32,8 +32,20 @@ const SPACES = [1, 2, 3, 4, 5, 6, 7];
 const KEY = "token-lab";
 
 type Theme = "light" | "dark";
-type Lab = { light: Record<string, string>; dark: Record<string, string>; type: number; space: number };
+type Grid = { pattern: "dots" | "grid" | "none"; size: number; strength: number };
+type Lab = { light: Record<string, string>; dark: Record<string, string>; type: number; space: number; grid?: Grid };
 const EMPTY: Lab = { light: {}, dark: {}, type: 1, space: 1 };
+/** The hero's background as shipped: dots every 16px at the strength of --color-grid-major (about 10% of the text colour). */
+const GRID_DEFAULT: Grid = { pattern: "dots", size: 16, strength: 10 };
+/** CSS for the hero stage background, read by hero.css through --stage-pattern and --stage-size. */
+function gridCss(g: Grid) {
+  const c = `color-mix(in srgb,var(--color-text) ${g.strength}%,transparent)`;
+  const image = g.pattern === "none" ? "none"
+    : g.pattern === "dots" ? `radial-gradient(circle,${c} 1px,transparent 1.2px)`
+    : `linear-gradient(${c} 1px,transparent 1px),linear-gradient(90deg,${c} 1px,transparent 1px)`;
+  const size = g.pattern === "grid" ? `${g.size}px ${g.size}px,${g.size}px ${g.size}px` : `${g.size}px ${g.size}px`;
+  return `--stage-pattern:${image};--stage-size:${size}`;
+}
 type Row = { name: string; value: string; contrast: number | null; pair: string };
 
 const theme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
@@ -60,6 +72,7 @@ function applyLab(lab: Lab) {
     });
   }
   const block = (t: Theme) => Object.entries(lab[t]).map(([k, v]) => `${k}:${v}`).join(";");
+  if (lab.grid) scaled.push(gridCss(lab.grid));
   const css = [
     scaled.length ? `:root{${scaled.join(";")}}` : "",
     Object.keys(lab.light).length ? `:root:not([data-theme="dark"]){${block("light")}}` : "",
@@ -289,6 +302,31 @@ export default function TokenPanel() {
                   </div>
                 );
               })}
+              <p className="tp-group">hero background</p>
+              {(() => {
+                const g = lab.grid ?? GRID_DEFAULT;
+                const setGrid = (patch: Partial<Grid>) => update({ ...lab, grid: { ...g, ...patch } });
+                return (
+                  <>
+                    <div className="tp-range">
+                      <span className="tp-name" id="tp-pattern">pattern<small>the canvas behind the hero</small></span>
+                      <div className="tp-seg" role="radiogroup" aria-labelledby="tp-pattern">
+                        {(["dots", "grid", "none"] as const).map((p) => (
+                          <button key={p} type="button" role="radio" aria-checked={g.pattern === p} onClick={() => setGrid({ pattern: p })}>{p}</button>
+                        ))}
+                      </div>
+                    </div>
+                    <label className="tp-range">
+                      <span className="tp-name">spacing<small>{g.size}px</small></span>
+                      <input type="range" min={12} max={32} step={2} value={g.size} disabled={g.pattern === "none"} onChange={(e) => setGrid({ size: +e.target.value })} />
+                    </label>
+                    <label className="tp-range">
+                      <span className="tp-name">strength<small>{g.strength}% of the text colour</small></span>
+                      <input type="range" min={4} max={40} step={2} value={g.strength} disabled={g.pattern === "none"} onChange={(e) => setGrid({ strength: +e.target.value })} />
+                    </label>
+                  </>
+                );
+              })()}
               <p className="tp-group">scale</p>
               <label className="tp-range">
                 <span className="tp-name">font-size<small>×{lab.type.toFixed(2)} · base {Math.round(15 * lab.type)}px</small></span>

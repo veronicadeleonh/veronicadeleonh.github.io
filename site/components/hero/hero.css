@@ -101,9 +101,9 @@ font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--color-ink)}
 /* Edge to edge: the stage breaks out of the page column to the full viewport */
 .stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:580px;border-block:1px solid var(--color-surface-active);
   background-color:var(--color-bg);
-  background-image:linear-gradient(var(--color-grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid-major) 1px,transparent 1px),
-    linear-gradient(var(--color-grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid-minor) 1px,transparent 1px);
-  background-size:80px 80px,80px 80px,16px 16px,16px 16px;background-position:-1px -1px}
+  /* Dot grid: a fine dot every 16px. The Customize panel can swap pattern and spacing (--stage-pattern, --stage-size) */
+  background-image:var(--stage-pattern,radial-gradient(circle,var(--color-grid-major) 1px,transparent 1.2px));
+  background-size:var(--stage-size,16px 16px);background-position:0 0}
 .stage-hint{position:absolute;right:12px;top:8px;z-index:6;display:flex;gap:var(--space-3);align-items:center;font:var(--font-weight-regular) 11px var(--font-family-mono);color:var(--color-text-tertiary)}
 .stage-hint button{background:var(--color-bg);border:0;padding:2px 4px;font:inherit;color:var(--color-text-secondary);text-decoration:underline;text-underline-offset:3px}
 
