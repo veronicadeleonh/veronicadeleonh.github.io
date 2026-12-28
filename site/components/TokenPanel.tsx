@@ -44,7 +44,7 @@ function gridCss(g: Grid) {
     : g.pattern === "dots" ? `radial-gradient(circle,${c} 1px,transparent 1.2px)`
     : `linear-gradient(${c} 1px,transparent 1px),linear-gradient(90deg,${c} 1px,transparent 1px)`;
   const size = g.pattern === "grid" ? `${g.size}px ${g.size}px,${g.size}px ${g.size}px` : `${g.size}px ${g.size}px`;
-  return `--stage-pattern:${image};--stage-size:${size}`;
+  return `--stage-pattern:${image};--stage-size:${size};--stage-dot:${c};--stage-lens:${g.pattern === "dots" ? 1 : 0}`;
 }
 type Row = { name: string; value: string; contrast: number | null; pair: string };
 
@@ -329,7 +329,7 @@ export default function TokenPanel() {
               })()}
               <p className="tp-group">scale</p>
               <label className="tp-range">
-                <span className="tp-name">font-size<small>×{lab.type.toFixed(2)} · base {Math.round(15 * lab.type)}px</small></span>
+                <span className="tp-name">font-size<small>×{lab.type.toFixed(2)} · base {Math.round(17 * lab.type)}px</small></span>
                 <input type="range" min={0.85} max={1.25} step={0.05} value={lab.type} onChange={(e) => update({ ...lab, type: +e.target.value })} />
               </label>
               <label className="tp-range">
