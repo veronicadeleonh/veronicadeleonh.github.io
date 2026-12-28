@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { semanticColorTokens } from "@/lib/tokens.generated";
-import { grade, hex, parse, ratio, tokenColor } from "@/lib/contrast";
+import { contrastNote, grade, hex, minContrast, parse, ratio, tokenColor } from "@/lib/contrast";
 import { annotate } from "@/lib/redline";
 import { autospec } from "@/lib/autospec";
 
@@ -44,7 +44,7 @@ function gridCss(g: Grid) {
     : g.pattern === "dots" ? `radial-gradient(circle,${c} 1px,transparent 1.2px)`
     : `linear-gradient(${c} 1px,transparent 1px),linear-gradient(90deg,${c} 1px,transparent 1px)`;
   const size = g.pattern === "grid" ? `${g.size}px ${g.size}px,${g.size}px ${g.size}px` : `${g.size}px ${g.size}px`;
-  return `--stage-pattern:${image};--stage-size:${size};--stage-dot:${c};--stage-lens:${g.pattern === "dots" ? 1 : 0}`;
+  return `--stage-pattern:${image};--stage-size:${size};--stage-dot:${c};--stage-kind:${g.pattern};--stage-lens:${g.pattern === "none" ? 0 : 1}`;
 }
 type Row = { name: string; value: string; contrast: number | null; pair: string };
 
@@ -296,7 +296,7 @@ export default function TokenPanel() {
                         aria-label={`Edit ${label} colour, ${v}`} onClick={() => setPicking(isOpen ? null : name)} />
                       <span className="tp-name">{name.replace("--color-", "")}<small>{label}</small></span>
                       <span className="tp-val">{v}</span>
-                      {c === null ? <span /> : <b className={c >= 4.5 ? "ok" : "no"} title={`against ${on}`}>{c.toFixed(1)} {grade(c)}</b>}
+                      {c === null ? <span /> : <b className={c >= minContrast(name) ? "ok" : "no"} title={contrastNote(name, on!)}>{c.toFixed(1)} {grade(c)}</b>}
                     </div>
                     {isOpen && <ColorEditor id={`tp-pick-${name}`} label={label} value={v} onChange={(x) => setColor(name, x)} />}
                   </div>
@@ -361,7 +361,7 @@ export default function TokenPanel() {
                     <span>{r.name}</span>
                     <span>{r.value}</span>
                     {r.contrast === null ? <span /> : (
-                      <b className={r.contrast >= 4.5 ? "ok" : "no"} title={`against ${r.pair}`}>{r.contrast.toFixed(1)} {grade(r.contrast)}</b>
+                      <b className={r.contrast >= minContrast(r.name) ? "ok" : "no"} title={contrastNote(r.name, r.pair)}>{r.contrast.toFixed(1)} {grade(r.contrast)}</b>
                     )}
                   </div>
                 ))}

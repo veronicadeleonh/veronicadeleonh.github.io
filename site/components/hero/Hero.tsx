@@ -53,7 +53,7 @@ export default function Hero() {
     const up = () => { if (drag) { drag.el.classList.remove("drag"); drag = null; } };
     // Dot field: near the cursor the dots are pushed outwards and grow, following the mouse with a little
     // inertia. The canvas only paints that circle over the CSS dots, and only while something moves.
-    // Mouse only, motion allowed, and the Customize panel's "dots" pattern (--stage-lens).
+    // Mouse only and motion allowed. Works for the "dots" and "grid" patterns of the Customize panel (--stage-kind); off with "none" (--stage-lens).
     const cv = dots.current!, ctx = cv.getContext("2d")!;
     const probe = document.createElement("i");
     probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;color:var(--stage-dot,var(--color-grid-major));background-color:var(--color-bg);border-top:1px solid color-mix(in srgb,var(--color-text) 45%,transparent)";
@@ -63,24 +63,48 @@ export default function Hero() {
     const fieldOk = () => matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches
       && getComputedStyle(st).getPropertyValue("--stage-lens").trim() !== "0";
     const fit = () => {
-      const r = st.getBoundingClientRect(), d = devicePixelRatio || 1;
-      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      const d = devicePixelRatio || 1; // the canvas box, inside the stage borders
+      cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); ctx.setTransform(d, 0, 0, d, 0, 0);
     };
     const frame = () => {
       cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12; on += (target - on) * 0.08;
       ctx.clearRect(0, 0, cv.width, cv.height);
       if (on > 0.005) {
-        const cs = getComputedStyle(probe), S = parseFloat(getComputedStyle(st).getPropertyValue("--stage-size")) || 16;
+        const ss = getComputedStyle(st), cs = getComputedStyle(probe), S = parseFloat(ss.getPropertyValue("--stage-size")) || 16;
+        const kind = ss.getPropertyValue("--stage-kind").trim() || "dots";
         const cover = R + S;
         ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, cover, 0, TAU); ctx.clip();
         ctx.fillStyle = cs.backgroundColor; ctx.fill();
-        const x0 = S / 2 + Math.floor((cx - cover) / S) * S, y0 = S / 2 + Math.floor((cy - cover) / S) * S;
-        for (let y = y0; y <= cy + cover + S; y += S) for (let x = x0; x <= cx + cover + S; x += S) {
+        const base = cs.color, hi = cs.borderTopColor;
+        // Where a point of the background ends up: pushed outwards near the cursor, by f (0 far away, 1 at the centre).
+        const warp = (x: number, y: number) => {
           const dx = x - cx, dy = y - cy, dist = Math.hypot(dx, dy);
           let f = dist < R ? 1 - dist / R : 0; f = f * f * (3 - 2 * f) * on;
-          const k = dist ? (PUSH * f) / dist : 0, px = x + dx * k, py = y + dy * k, rad = 1 + f * 0.7;
-          ctx.globalAlpha = 1; ctx.fillStyle = cs.color; ctx.beginPath(); ctx.arc(px, py, rad, 0, TAU); ctx.fill();
-          if (f > 0.01) { ctx.globalAlpha = f * 0.5; ctx.fillStyle = cs.borderTopColor; ctx.fill(); }
+          const k = (PUSH * f) / (dist + 12); // eases to 0 at the centre, so a line under the cursor bends instead of kinking
+          return [x + dx * k, y + dy * k, f];
+        };
+        if (kind === "grid") {
+          // Grid lines sit at multiples of S (1px, like the CSS gradient). Each line is one continuous stroke
+          // through warped points (the colour is translucent, so pieces must not overlap), then a darker pass near the cursor.
+          const STEP = 4, lo = (v: number) => Math.floor((v - cover) / S) * S + 0.5;
+          const line = (pts: number[][]) => {
+            ctx.globalAlpha = 1; ctx.strokeStyle = base; ctx.lineWidth = 1; ctx.lineCap = "butt";
+            ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+            ctx.strokeStyle = hi;
+            for (let i = 1; i < pts.length; i++) {
+              const f = pts[i][2]; if (f < 0.01) continue;
+              ctx.globalAlpha = f * 0.5; ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
+            }
+          };
+          for (let x = lo(cx); x <= cx + cover + S; x += S) { const p: number[][] = []; for (let y = cy - cover; y <= cy + cover; y += STEP) p.push(warp(x, y)); line(p); }
+          for (let y = lo(cy); y <= cy + cover + S; y += S) { const p: number[][] = []; for (let x = cx - cover; x <= cx + cover; x += STEP) p.push(warp(x, y)); line(p); }
+        } else {
+          const x0 = S / 2 + Math.floor((cx - cover) / S) * S, y0 = S / 2 + Math.floor((cy - cover) / S) * S;
+          for (let y = y0; y <= cy + cover + S; y += S) for (let x = x0; x <= cx + cover + S; x += S) {
+            const [px, py, f] = warp(x, y), rad = 1 + f * 0.7;
+            ctx.globalAlpha = 1; ctx.fillStyle = base; ctx.beginPath(); ctx.arc(px, py, rad, 0, TAU); ctx.fill();
+            if (f > 0.01) { ctx.globalAlpha = f * 0.5; ctx.fillStyle = hi; ctx.fill(); }
+          }
         }
         ctx.restore();
       }
@@ -90,7 +114,7 @@ export default function Hero() {
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
     const lens = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || !fieldOk()) return;
-      const r = st.getBoundingClientRect();
+      const r = cv.getBoundingClientRect();
       tx = e.clientX - r.left; ty = e.clientY - r.top;
       if (on < 0.01) { cx = tx; cy = ty; }
       target = 1; kick();

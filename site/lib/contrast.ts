@@ -43,3 +43,10 @@ export function solidBg(el: Element): number[] {
   return base;
 }
 export const grade = (c: number) => (c >= 4.5 ? "AA" : c >= 3 ? "AA large" : "fail");
+/** Tokens only used as large text (the 34-48px headline), so WCAG asks 3:1 instead of 4.5:1. */
+const LARGE_TEXT_ONLY = ["--color-highlight-curiosity", "--color-highlight-systems"];
+/** The AA threshold for a token where it is actually used. */
+export const minContrast = (name: string) => (LARGE_TEXT_ONLY.includes(name) ? 3 : 4.5);
+/** Why a token passes or fails, for a tooltip. */
+export const contrastNote = (name: string, on: string) =>
+  `against ${on} · ${minContrast(name) === 3 ? "used as large text only (headline), needs 3:1" : "used as body-size text, needs 4.5:1"}`;

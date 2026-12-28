@@ -1,4 +1,5 @@
 import ContactBand from "@/components/ContactBand";
+import { minContrast } from "@/lib/contrast";
 import { designTokens } from "@/lib/designTokens";
 import "./design.css";
 
@@ -44,9 +45,9 @@ export default function Design() {
                     <td><span className="ds-sw" style={{ background: r.dark }} /> <span className="ds-val">{r.darkRef}</span></td>
                     <td className="ds-val">{r.contrast ? (
                       <>
-                        <span className={r.contrast.light >= 4.5 ? "ok" : "no"}>{r.contrast.light.toFixed(1)} {r.contrast.gradeLight}</span>
+                        <span className={r.contrast.light >= minContrast(r.name) ? "ok" : "no"}>{r.contrast.light.toFixed(1)} {r.contrast.gradeLight}</span>
                         {" / "}
-                        <span className={r.contrast.dark >= 4.5 ? "ok" : "no"}>{r.contrast.dark.toFixed(1)} {r.contrast.gradeDark}</span>
+                        <span className={r.contrast.dark >= minContrast(r.name) ? "ok" : "no"}>{r.contrast.dark.toFixed(1)} {r.contrast.gradeDark}</span>
                       </>
                     ) : "—"}</td>
                   </tr>
