@@ -26,6 +26,7 @@ const EDITABLE: { name: string; label: string; on: string | null }[] = [
   { name: "--color-highlight-curiosity", label: "headline hover", on: "--color-bg" },
   { name: "--color-highlight-systems", label: "headline hover", on: "--color-bg" },
   { name: "--color-annotation", label: "diagram callouts", on: "--color-bg" },
+  { name: "--color-redline", label: "inspect annotations", on: "--color-bg" },
 ];
 const FONT_SIZES = ["xs", "sm", "tag", "base", "md", "lg", "hero", "display"];
 const SPACES = [1, 2, 3, 4, 5, 6, 7];
@@ -179,7 +180,7 @@ export default function TokenPanel() {
       "--color-grid-minor": darkPage ? "#ffffff0d" : "#0000000d",
       "--color-grid-major": darkPage ? "#ffffff1a" : "#0000001a",
     };
-    ["--color-accent", "--color-highlight-curiosity", "--color-highlight-systems", "--color-annotation"].forEach((n) => { picks[n] = accessibleRandom(bgRgb); });
+    ["--color-accent", "--color-highlight-curiosity", "--color-highlight-systems", "--color-annotation", "--color-redline"].forEach((n) => { picks[n] = accessibleRandom(bgRgb); });
     picks["--color-on-accent"] = picks["--color-bg"]; // text on the accent: the page colour, so it keeps the same AA ratio
     update({ ...lab, [t]: { ...lab[t], ...picks } });
   };
